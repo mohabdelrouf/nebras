@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111d35">
+<meta name="description" content="نَبْراس - غرف تحدي المجموعات، ألعاب سباركل بارتي، مسابقات، ومحادثات مباشرة">
+<link rel="manifest" href="manifest.webmanifest">
+<title>نَبْراس | NEBRAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#111d35;--navy2:#1b2d4d;--gold:#e8b955;--gold-soft:#fdf5e2;
+  --ink:#182238;--muted:#68758a;--bg:#f4f6fa;--card:#ffffff;--line:#e3e8f0;
+  --green:#18865b;--green-soft:#edf9f3;--red:#c34444;--red-soft:#fff1f1;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,Arial,sans-serif;line-height:1.65;user-select:none}
+button{font:inherit;cursor:pointer;border:0;transition:transform .1s ease,opacity .15s ease}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.app{max-width:940px;margin:auto;min-height:100vh;background:var(--card);box-shadow:0 0 35px #14213a0d;display:flex;flex-direction:column}
+header{background:linear-gradient(160deg,#0e192e,#1b2d4d);color:#fff;padding:18px 20px 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#f3cd75,#d9a438);color:var(--navy);display:grid;place-items:center;font-size:25px;font-weight:800;box-shadow:0 6px 16px rgba(232,185,85,.25)}
+.brand h1{font-size:23px;margin:0;line-height:1.2;font-weight:800}
+.brand small{color:#b9c6dc;font-size:12px}
+.tag{font-size:11px;font-weight:700;border:1px solid #48617f;border-radius:20px;padding:4px 10px;color:#dce6f5;background:rgba(255,255,255,.06)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px}
+.stats div{text-align:center}
+.stats small{display:block;color:#b9c6dc;font-size:11px}
+.stats strong{font-size:17px;color:var(--gold);font-weight:800}
+.ltr,#points,#best,#xpNums,.summary-box strong,.leader b,.pill.gold,.pill.streak,.stat-num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.xp-wrap{margin-top:10px}
+.xp-meta{display:flex;justify-content:space-between;font-size:11px;color:#cfd9ea;margin-bottom:4px}
+.xp-bar{height:7px;background:rgba(255,255,255,.14);border-radius:10px;overflow:hidden}
+.xp-bar i{display:block;height:100%;background:linear-gradient(90deg,#d9a438,#f7d787);border-radius:10px;transition:width .4s ease}
+nav{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:10;overflow-x:auto}
+nav button{flex:1;min-width:68px;padding:9px 6px;border-radius:11px;background:#f0f3f8;color:#4e5b70;font-size:12.5px;font-weight:700;white-space:nowrap}
+nav button.active{background:var(--navy2);color:#fff}
+main{padding:18px 16px 36px;flex:1}
+.hero{background:linear-gradient(135deg,#172746,#243e65);color:#fff;padding:22px;border-radius:20px;margin-bottom:18px}
+.hero .eyebrow{color:var(--gold);font-size:12px;font-weight:700}
+.hero h2{font-size:23px;margin:6px 0;font-weight:800}
+.hero p{color:#d2dced;margin:0 0 16px;font-size:13.5px}
+.primary{background:linear-gradient(135deg,#f0c563,#d9a438);color:#142038;font-weight:800;border-radius:12px;padding:11px 16px}
+.secondary{background:#edf1f6;color:#26344c;font-weight:700;border-radius:12px;padding:10px 14px}
+.whatsapp{background:#25D366;color:#fff;font-weight:800;border-radius:12px;padding:11px 16px}
+.full{width:100%}
+h2.section{font-size:18px;margin:20px 0 10px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2.section small{font-size:11.5px;color:var(--muted);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.category{padding:14px 13px;border:1px solid var(--line);border-radius:15px;background:#fff;text-align:right;display:flex;flex-direction:column;gap:2px}
+.category:hover{border-color:#c6d1e2;background:#fafbfe}
+.category b{font-size:13.5px;color:var(--ink)}
+.category span{font-size:11px;color:var(--muted)}
+.emoji{font-size:23px;margin-bottom:2px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;background:#fff}
+.muted{color:var(--muted);font-size:12.5px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.progress{height:7px;background:#e8edf4;border-radius:8px;overflow:hidden;margin:10px 0 15px}
+.progress i{display:block;height:100%;background:var(--gold);transition:width .3s ease}
+.question{font-size:19.5px;line-height:1.6;margin:10px 0 15px;font-weight:700}
+.option{display:block;width:100%;text-align:right;background:#f5f7fa;border:1.5px solid #e1e6ee;border-radius:13px;padding:12px 14px;margin:8px 0;color:var(--ink);font-size:14.5px;font-weight:600}
+.option.selected{border-color:#3b7dd8;background:#edf5ff}
+.option.correct{border-color:var(--green);background:var(--green-soft);color:#0f5c3e}
+.option.wrong{border-color:var(--red);background:var(--red-soft);color:#8f2424}
+.feedback{padding:13px;border-radius:13px;background:#f1f4f8;margin:12px 0;border:1px solid var(--line)}
+.feedback.good{background:var(--green-soft);border-color:#bfe8d6}
+.feedback.bad{background:var(--red-soft);border-color:#f2c9c9}
+.feedback b{display:block;margin-bottom:4px}
+.pill{font-size:11px;font-weight:700;padding:4px 9px;border-radius:30px;background:#edf1f6;color:#3d4d66}
+.pill.gold{background:var(--gold-soft);color:#8a610c}
+.pill.streak{background:#fff0e6;color:#b84d0a}
+.pill.online{background:#e7f8ef;color:#147a4d}
+.leader{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#f6f8fb;border:1px solid var(--line);border-radius:13px;margin:8px 0}
+.leader.me{background:var(--gold-soft);border-color:#ebd08e}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.badge{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;background:#f8fafc;opacity:.55}
+.badge.unlocked{background:var(--gold-soft);border-color:#e8c776;opacity:1}
+.badge .ic{font-size:25px;display:block;margin-bottom:4px}
+.badge b{font-size:12.5px;display:block}
+.badge small{font-size:11px;color:var(--muted)}
+.empty{text-align:center;padding:26px 12px}
+.empty .big{font-size:48px}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.summary-box{background:#f5f7fa;border:1px solid var(--line);border-radius:12px;padding:11px 6px}
+.summary-box strong{display:block;font-size:18px;color:var(--navy)}
+.summary-box small{font-size:11px;color:var(--muted)}
+.daily-banner{background:linear-gradient(135deg,#fff8e6,#fef1cc);border:1px solid #efd083;border-radius:15px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.daily-banner b{color:#7c5206;font-size:13.5px;display:block}
+.daily-banner small{color:#9a6b14;font-size:11.5px}
+.room-card{border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;text-align:right;width:100%}
+.room-card:hover{border-color:#c6d1e2;background:#fafbfe}
+.room-info{display:flex;align-items:center;gap:12px}
+.room-ic{width:44px;height:44px;border-radius:12px;background:#f0f3f8;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.room-info b{display:block;font-size:14px;color:var(--ink)}
+.room-info small{display:block;font-size:11.5px;color:var(--muted)}
+.squad-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.squad-item{background:#f6f8fb;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.chat-box{border:1px solid var(--line);border-radius:16px;background:#f8fafc;display:flex;flex-direction:column;height:360px;overflow:hidden;margin-top:10px}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.5;user-select:text}
+.msg.other{background:#fff;border:1px solid var(--line);align-self:flex-start;border-top-right-radius:4px}
+.msg.me{background:var(--navy2);color:#fff;align-self:flex-end;border-top-left-radius:4px}
+.msg .meta{display:flex;justify-content:space-between;gap:10px;font-size:10.5px;opacity:.75;margin-bottom:3px;font-weight:700}
+.chat-form{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid var(--line)}
+.chat-form input{flex:1;border:1px solid #d7dee9;border-radius:11px;padding:10px 12px;font:inherit;font-size:13.5px;outline:none;user-select:text}
+.input-ctrl{border:1px solid #d7dee9;border-radius:11px;padding:9px 12px;font:inherit;font-size:13.5px;user-select:text;background:#fff}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:30px;font-size:13px;font-weight:700;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none}
+footer{text-align:center;color:#8792a3;font-size:11px;padding:14px;border-top:1px solid var(--line)}
+@media(min-width:650px){main{padding:24px 28px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.badges{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:28px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="top">
+    <div class="brand">
+      <div class="logo">ن</div>
+      <div>
+        <h1>نَبْراس</h1>
+        <small>NEBRAS · غرف تحدي المجموعات وسباركل بارتي</small>
+      </div>
+    </div>
+    <span class="tag" id="connStatus">الإصدار 0.7</span>
+  </div>
+  <div class="stats">
+    <div><small>نقاط الخبرة (XP)</small><strong id="points">0</strong></div>
+    <div><small>المستوى</small><strong id="level">مبتدئ</strong></div>
+    <div><small>أفضل جولة</small><strong id="best">0 / 5</strong></div>
+  </div>
+  <div class="xp-wrap">
+    <div class="xp-meta"><span id="xpLabel">التقدم نحو المستوى التالي</span><span id="xpNums">0 / 100 XP</span></div>
+    <div class="xp-bar"><i id="xpFill" style="width:0%"></i></div>
+  </div>
+</header>
+
+<nav>
+  <button class="active" data-tab="home">الرئيسية</button>
+  <button data-tab="challenge">التحدي</button>
+  <button data-tab="rooms">غرف التحدي</button>
+  <button data-tab="leaders">المتصدرون</button>
+  <button data-tab="profile">حسابي</button>
+</nav>
+
+<main id="view"></main>
+<footer>نَبْراس © 2026 · غرف تحدي المجموعات، ألعاب الحفلات، ومزامنة Firebase</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAsJdPUVKrAjBpi_C95siq1XbX9zyTD_kk",
+  authDomain: "raouf-5d623.firebaseapp.com",
+  projectId: "raouf-5d623",
+  storageBucket: "raouf-5d623.firebasestorage.app",
+  messagingSenderId: "172227702657",
+  appId: "1:172227702657:web:ab5288682aafc5a7e78280",
+  measurementId: "G-LM7452HG1L"
+};
+
+let db = null, roomUnsub = null, squadUnsub = null;
+if (FIREBASE_CONFIG && window.firebase) {
+  try { firebase.initializeApp(FIREBASE_CONFIG); db = firebase.firestore(); } catch(e) {}
+}
+
+const qs = [{"group": "الديني", "cat": "الديني", "level": "سهل", "pts": 10, "q": "كم عدد أركان الإسلام؟", "a": ["4", "5", "6", "7"], "correct": 1, "why": "أركان الإسلام خمسة: الشهادتان، الصلاة، الزكاة، الصوم، والحج لمن استطاع."}, {"group": "الديني", "cat": "الديني", "level": "سهل", "pts": 10, "q": "ما أطول سورة في القرآن الكريم؟", "a": ["آل عمران", "البقرة", "النساء", "المائدة"], "correct": 1, "why": "سورة البقرة هي أطول سورة في القرآن الكريم (286 آية)."}, {"group": "الديني", "cat": "الديني", "level": "متوسط", "pts": 15, "q": "في أي عام هجري فُرض صيام شهر رمضان؟", "a": ["الأول", "الثاني", "الثالث", "الرابع"], "correct": 1, "why": "فُرض صيام شهر رمضان في السنة الثانية من الهجرة."}, {"group": "الديني", "cat": "الديني", "level": "متوسط", "pts": 15, "q": "ما السورة التي تسمى «قلب القرآن»؟", "a": ["الفاتحة", "يس", "الرحمن", "الإخلاص"], "correct": 1, "why": "سورة يس معروفة بتسميتها «قلب القرآن»."}, {"group": "الديني", "cat": "الديني", "level": "صعب", "pts": 20, "q": "كم عدد السور في القرآن الكريم؟", "a": ["112", "114", "116", "120"], "correct": 1, "why": "عدد سور القرآن الكريم 114 سورة."}, {"group": "الديني", "cat": "الديني", "level": "سهل", "pts": 10, "q": "ما اسم الغار الذي كان يتحنث فيه النبي ﷺ قبل البعثة؟", "a": ["غار ثور", "غار حراء", "غار أحد", "غار بدر"], "correct": 1, "why": "غار حراء في جبل النور هو المكان الذي نزل فيه الوحي أول مرة."}, {"group": "الديني", "cat": "الديني", "level": "متوسط", "pts": 15, "q": "كم عدد أركان الإيمان؟", "a": ["5", "6", "7", "8"], "correct": 1, "why": "أركان الإيمان ستة كما ورد في حديث جبريل."}, {"group": "الديني", "cat": "الديني", "level": "متوسط", "pts": 15, "q": "ما السورة التي تبدأ وتنتهي بالتسبيح وتُعرف بـ«المسبحات»؟", "a": ["الحشر", "الرحمن", "الواقعة", "الملك"], "correct": 0, "why": "سورة الحشر من السور المسبحات."}, {"group": "الديني", "cat": "الديني", "level": "صعب", "pts": 20, "q": "من الصحابي الذي لُقب بـ«ذو النورين»؟", "a": ["علي بن أبي طالب", "عثمان بن عفان", "عمر بن الخطاب", "طلحة بن عبيد الله"], "correct": 1, "why": "عثمان بن عفان رضي الله عنه."}, {"group": "الديني", "cat": "الديني", "level": "سهل", "pts": 10, "q": "ما القبلة الأولى للمسلمين؟", "a": ["الكعبة المشرفة", "المسجد الأقصى", "مسجد قباء", "المسجد النبوي"], "correct": 1, "why": "المسجد الأقصى كان القبلة الأولى للمسلمين."}, {"group": "الديني", "cat": "الديني", "level": "متوسط", "pts": 15, "q": "كم عدد غزوات النبي ﷺ المشهورة تقريبًا؟", "a": ["12", "19", "27", "35"], "correct": 2, "why": "نحو 27 غزوة."}, {"group": "الديني", "cat": "الديني", "level": "صعب", "pts": 20, "q": "ما السورة التي تخلو من البسملة في أولها؟", "a": ["التوبة", "النمل", "الأنفال", "محمد"], "correct": 0, "why": "سورة التوبة."}, {"group": "الديني", "cat": "الديني", "level": "سهل", "pts": 10, "q": "ما الشهر الذي أُنزل فيه القرآن الكريم؟", "a": ["رجب", "شعبان", "رمضان", "محرم"], "correct": 2, "why": "شهر رمضان."}, {"group": "الديني", "cat": "الديني", "level": "متوسط", "pts": 15, "q": "ما الصلاة التي تُصلى عند الكسوف؟", "a": ["الاستسقاء", "الكسوف", "التراويح", "الوتر"], "correct": 1, "why": "صلاة الكسوف."}, {"group": "الديني", "cat": "الديني", "level": "صعب", "pts": 20, "q": "من أول سفير في الإسلام؟", "a": ["مصعب بن عمير", "معاذ بن جبل", "عبد الله بن مسعود", "عمار بن ياسر"], "correct": 0, "why": "مصعب بن عمير رضي الله عنه."}, {"group": "معلومات عامة", "cat": "علوم وتكنولوجيا", "level": "سهل", "pts": 10, "q": "أي كوكب يُعرف بالكوكب الأحمر؟", "a": ["الزهرة", "المريخ", "عطارد", "المشتري"], "correct": 1, "why": "المريخ بسبب أكاسيد الحديد."}, {"group": "معلومات عامة", "cat": "علوم وتكنولوجيا", "level": "سهل", "pts": 10, "q": "ماذا تعني CPU في الحاسوب؟", "a": ["وحدة المعالجة المركزية", "ذاكرة التخزين", "كرت الشاشة", "نظام التشغيل"], "correct": 0, "why": "Central Processing Unit."}, {"group": "معلومات عامة", "cat": "علوم وتكنولوجيا", "level": "متوسط", "pts": 15, "q": "ما الغاز الذي يشكل النسبة الأكبر من الغلاف الجوي للأرض؟", "a": ["الأكسجين", "ثاني أكسيد الكربون", "النيتروجين", "الهيدروجين"], "correct": 2, "why": "النيتروجين نحو 78%."}, {"group": "معلومات عامة", "cat": "علوم وتكنولوجيا", "level": "متوسط", "pts": 15, "q": "كم عدد البتات في البايت الواحد؟", "a": ["4", "8", "16", "32"], "correct": 1, "why": "8 بتات."}, {"group": "معلومات عامة", "cat": "علوم وتكنولوجيا", "level": "صعب", "pts": 20, "q": "أي عضو في جسم الإنسان يستهلك أكبر نسبة من الطاقة مقارنة بوزنه؟", "a": ["القلب", "الكبد", "الدماغ", "الرئتان"], "correct": 2, "why": "الدماغ نحو 20%."}, {"group": "معلومات عامة", "cat": "علوم وتكنولوجيا", "level": "سهل", "pts": 10, "q": "ما الرمز الكيميائي للماء؟", "a": ["CO2", "H2O", "O2", "NaCl"], "correct": 1, "why": "ذرتا هيدروجين وذرة أكسجين."}, {"group": "معلومات عامة", "cat": "علوم وتكنولوجيا", "level": "متوسط", "pts": 15, "q": "ما أسرع شيء معروف في الكون؟", "a": ["الصوت", "الضوء", "البرق", "الجاذبية"], "correct": 1, "why": "سرعة الضوء في الفراغ."}, {"group": "معلومات عامة", "cat": "علوم وتكنولوجيا", "level": "متوسط", "pts": 15, "q": "ما لغة البرمجة الأساسية لبناء صفحات الويب التفاعلية؟", "a": ["SQL", "JavaScript", "C++", "Assembly"], "correct": 1, "why": "JavaScript."}, {"group": "معلومات عامة", "cat": "علوم وتكنولوجيا", "level": "صعب", "pts": 20, "q": "ما العنصر الكيميائي الذي يحمل الرمز Au؟", "a": ["الفضة", "الذهب", "الألومنيوم", "النحاس"], "correct": 1, "why": "الذهب (Aurum)."}, {"group": "معلومات عامة", "cat": "علوم وتكنولوجيا", "level": "سهل", "pts": 10, "q": "كم عدد الكواكب في النظام الشمسي؟", "a": ["7", "8", "9", "10"], "correct": 1, "why": "8 كواكب رئيسية."}, {"group": "معلومات عامة", "cat": "علوم وتكنولوجيا", "level": "متوسط", "pts": 15, "q": "ما الجهاز الذي يقيس الزلازل؟", "a": ["البارومتر", "السيزموغراف", "الترمومتر", "الهيجرومتر"], "correct": 1, "why": "السيزموغراف."}, {"group": "معلومات عامة", "cat": "علوم وتكنولوجيا", "level": "صعب", "pts": 20, "q": "ما البروتوكول المسؤول عن نقل صفحات الويب المشفرة؟", "a": ["FTP", "HTTPS", "SMTP", "SSH"], "correct": 1, "why": "HTTPS."}, {"group": "معلومات عامة", "cat": "تاريخ وجغرافيا", "level": "سهل", "pts": 10, "q": "في أي دولة تقع أهرامات الجيزة؟", "a": ["السودان", "العراق", "مصر", "المغرب"], "correct": 2, "why": "مصر."}, {"group": "معلومات عامة", "cat": "تاريخ وجغرافيا", "level": "سهل", "pts": 10, "q": "ما أكبر محيط على سطح الأرض؟", "a": ["الأطلسي", "الهندي", "الهادئ", "المتجمد الشمالي"], "correct": 2, "why": "المحيط الهادئ."}, {"group": "معلومات عامة", "cat": "تاريخ وجغرافيا", "level": "متوسط", "pts": 15, "q": "ما عاصمة اليابان؟", "a": ["أوساكا", "طوكيو", "كيوتو", "هيروشيما"], "correct": 1, "why": "طوكيو."}, {"group": "معلومات عامة", "cat": "تاريخ وجغرافيا", "level": "متوسط", "pts": 15, "q": "أي قناة تربط بين البحر الأبيض المتوسط والبحر الأحمر؟", "a": ["قناة بنما", "قناة السويس", "مضيق جبل طارق", "مضيق هرمز"], "correct": 1, "why": "قناة السويس."}, {"group": "معلومات عامة", "cat": "تاريخ وجغرافيا", "level": "صعب", "pts": 20, "q": "ما القارة التي لا تحتوي على صحراء رملية حارة تقليدية؟", "a": ["أوروبا", "أستراليا", "أمريكا الجنوبية", "إفريقيا"], "correct": 0, "why": "أوروبا."}, {"group": "معلومات عامة", "cat": "تاريخ وجغرافيا", "level": "سهل", "pts": 10, "q": "ما أطول نهر في العالم تقليديًا؟", "a": ["الأمازون", "النيل", "الدانوب", "الفرات"], "correct": 1, "why": "نهر النيل."}, {"group": "معلومات عامة", "cat": "تاريخ وجغرافيا", "level": "متوسط", "pts": 15, "q": "ما أصغر دولة في العالم من حيث المساحة؟", "a": ["موناكو", "الفاتيكان", "سان مارينو", "ليختنشتاين"], "correct": 1, "why": "الفاتيكان."}, {"group": "معلومات عامة", "cat": "تاريخ وجغرافيا", "level": "متوسط", "pts": 15, "q": "في أي مدينة تقع ساعة بيغ بن؟", "a": ["باريس", "لندن", "برلين", "مدريد"], "correct": 1, "why": "لندن."}, {"group": "معلومات عامة", "cat": "تاريخ وجغرافيا", "level": "صعب", "pts": 20, "q": "ما المضيق الذي يفصل آسيا عن أمريكا الشمالية؟", "a": ["هرمز", "بيرينغ", "ملقا", "البوسفور"], "correct": 1, "why": "مضيق بيرينغ."}, {"group": "معلومات عامة", "cat": "تاريخ وجغرافيا", "level": "سهل", "pts": 10, "q": "ما عاصمة إيطاليا؟", "a": ["ميلانو", "روما", "نابولي", "فينيسيا"], "correct": 1, "why": "روما."}, {"group": "معلومات عامة", "cat": "تاريخ وجغرافيا", "level": "متوسط", "pts": 15, "q": "ما الدولة العربية الأكبر مساحة؟", "a": ["السعودية", "الجزائر", "مصر", "السودان"], "correct": 1, "why": "الجزائر."}, {"group": "معلومات عامة", "cat": "تاريخ وجغرافيا", "level": "صعب", "pts": 20, "q": "في أي قرن بدأت الثورة الصناعية في بريطانيا؟", "a": ["السادس عشر", "السابع عشر", "الثامن عشر", "العشرين"], "correct": 2, "why": "القرن الثامن عشر."}, {"group": "معلومات عامة", "cat": "فن وثقافة", "level": "سهل", "pts": 10, "q": "ما اللغة الرسمية في البرازيل؟", "a": ["الإسبانية", "البرتغالية", "الفرنسية", "الإنجليزية"], "correct": 1, "why": "البرتغالية."}, {"group": "معلومات عامة", "cat": "فن وثقافة", "level": "متوسط", "pts": 15, "q": "من الذي رسم لوحة الموناليزا؟", "a": ["بيكاسو", "فان جوخ", "ليوناردو دا فينشي", "مايكل أنجلو"], "correct": 2, "why": "ليوناردو دا فينشي."}, {"group": "معلومات عامة", "cat": "فن وثقافة", "level": "متوسط", "pts": 15, "q": "كم عدد ألوان قوس قزح الأساسية التقليدية؟", "a": ["5", "6", "7", "8"], "correct": 2, "why": "7 ألوان."}, {"group": "معلومات عامة", "cat": "فن وثقافة", "level": "سهل", "pts": 10, "q": "ما وحدة قياس شدة الصوت؟", "a": ["الديسيبل", "الأوم", "الفولت", "الهرتز"], "correct": 0, "why": "الديسيبل."}, {"group": "معلومات عامة", "cat": "فن وثقافة", "level": "صعب", "pts": 20, "q": "ما أول أديب عربي يفوز بجائزة نوبل في الأدب؟", "a": ["طه حسين", "نجيب محفوظ", "توفيق الحكيم", "محمود درويش"], "correct": 1, "why": "نجيب محفوظ (1988)."}, {"group": "معلومات عامة", "cat": "فن وثقافة", "level": "متوسط", "pts": 15, "q": "ما الرواية الشهيرة لنجيب محفوظ التي سُمّي بها شارع في القاهرة؟", "a": ["بين القصرين", "اللص والكلاب", "زقاق المدق", "ثرثرة فوق النيل"], "correct": 2, "why": "زقاق المدق."}, {"group": "معلومات عامة", "cat": "فن وثقافة", "level": "سهل", "pts": 10, "q": "ما الآلة الموسيقية ذات الأوتار الستة الأكثر شيوعًا؟", "a": ["الكمان", "الغيتار", "الناي", "العود"], "correct": 1, "why": "الغيتار."}, {"group": "معلومات عامة", "cat": "فن وثقافة", "level": "متوسط", "pts": 15, "q": "في أي مدينة يقع متحف اللوفر؟", "a": ["لندن", "باريس", "روما", "مدريد"], "correct": 1, "why": "باريس."}, {"group": "معلومات عامة", "cat": "فن وثقافة", "level": "صعب", "pts": 20, "q": "من مؤلف مسرحية «هاملت»؟", "a": ["تشارلز ديكنز", "وليام شكسبير", "فيكتور هوغو", "أنطون تشيخوف"], "correct": 1, "why": "وليام شكسبير."}, {"group": "معلومات عامة", "cat": "فن وثقافة", "level": "سهل", "pts": 10, "q": "ما اللغة الأكثر تحدثًا في العالم كلغة أم؟", "a": ["الإنجليزية", "الإسبانية", "الصينية المندرينية", "العربية"], "correct": 2, "why": "الصينية المندرينية."}, {"group": "معلومات عامة", "cat": "رياضة", "level": "سهل", "pts": 10, "q": "كم لاعبًا من الفريق الواحد يبدأ مباراة كرة القدم؟", "a": ["9", "10", "11", "12"], "correct": 2, "why": "11 لاعبًا."}, {"group": "معلومات عامة", "cat": "رياضة", "level": "سهل", "pts": 10, "q": "كم دقيقة مدة شوطي كرة القدم الأصليين؟", "a": ["80", "90", "100", "120"], "correct": 1, "why": "90 دقيقة."}, {"group": "معلومات عامة", "cat": "رياضة", "level": "متوسط", "pts": 15, "q": "كم مرة تُقام الأولمبياد الصيفية عادةً؟", "a": ["كل سنتين", "كل 3 سنوات", "كل 4 سنوات", "كل 5 سنوات"], "correct": 2, "why": "كل 4 سنوات."}, {"group": "معلومات عامة", "cat": "رياضة", "level": "متوسط", "pts": 15, "q": "في أي رياضة يُستخدم مصطلح «سلام دانك»؟", "a": ["التنس", "كرة السلة", "الكرة الطائرة", "كرة اليد"], "correct": 1, "why": "كرة السلة."}, {"group": "معلومات عامة", "cat": "رياضة", "level": "صعب", "pts": 20, "q": "ما الدولة التي فازت بأول كأس عالم عام 1930؟", "a": ["البرازيل", "الأرجنتين", "أوروغواي", "إيطاليا"], "correct": 2, "why": "أوروغواي."}, {"group": "معلومات عامة", "cat": "رياضة", "level": "سهل", "pts": 10, "q": "كم عدد أشواط مباراة التنس الكبرى في الغالب؟", "a": ["2", "3 أو 5", "4", "6"], "correct": 1, "why": "3 أو 5 مجموعات."}, {"group": "معلومات عامة", "cat": "رياضة", "level": "متوسط", "pts": 15, "q": "ما النادي الأكثر تتويجًا بدوري أبطال أوروبا؟", "a": ["ميلان", "ليفربول", "ريال مدريد", "بايرن ميونخ"], "correct": 2, "why": "ريال مدريد."}, {"group": "معلومات عامة", "cat": "رياضة", "level": "متوسط", "pts": 15, "q": "كم طول سباق الماراثون الأولمبي التقريبي؟", "a": ["21 كم", "42.195 كم", "50 كم", "30 كم"], "correct": 1, "why": "42.195 كم."}, {"group": "معلومات عامة", "cat": "رياضة", "level": "صعب", "pts": 20, "q": "من اللاعب الأكثر تتويجًا بالكرة الذهبية حتى 2025؟", "a": ["كريستيانو رونالدو", "ليونيل ميسي", "ميشيل بلاتيني", "يوهان كرويف"], "correct": 1, "why": "ليونيل ميسي."}, {"group": "معلومات عامة", "cat": "رياضة", "level": "سهل", "pts": 10, "q": "أي لون يرمز إلى المركز الأول في الأولمبياد؟", "a": ["الفضة", "الذهب", "البرونز", "الأبيض"], "correct": 1, "why": "الذهب."}, {"group": "معلومات عامة", "cat": "رياضة", "level": "متوسط", "pts": 15, "q": "كم عدد اللاعبين في فريق كرة الطائرة داخل الملعب؟", "a": ["5", "6", "7", "8"], "correct": 1, "why": "6 لاعبين."}, {"group": "معلومات عامة", "cat": "رياضة", "level": "صعب", "pts": 20, "q": "في أي مدينة أُقيمت أول دورة ألعاب أولمبية حديثة عام 1896؟", "a": ["باريس", "أثينا", "لندن", "روما"], "correct": 1, "why": "أثينا."}, {"group": "الذكاء والمنطق", "cat": "ذكاء ومنطق", "level": "متوسط", "pts": 15, "q": "لو تجاوزت صاحب المركز الثاني في سباق، تصبح في المركز الكام؟", "a": ["الأول", "الثاني", "الثالث", "الأخير"], "correct": 1, "why": "الثاني."}, {"group": "الذكاء والمنطق", "cat": "ذكاء ومنطق", "level": "سهل", "pts": 10, "q": "ما الشيء الذي يزداد كلما أخذت منه؟", "a": ["المال", "الحفرة", "الوقت", "الكتاب"], "correct": 1, "why": "الحفرة."}, {"group": "الذكاء والمنطق", "cat": "ذكاء ومنطق", "level": "صعب", "pts": 20, "q": "أب وأم و4 أبناء ولكل ابن أخت واحدة فقط. كم عدد أفراد العائلة؟", "a": ["6", "7", "10", "8"], "correct": 1, "why": "7 أفراد."}, {"group": "الذكاء والمنطق", "cat": "ذكاء ومنطق", "level": "متوسط", "pts": 15, "q": "معك 3 تفاحات وأخذت منها تفاحتين، كم معك؟", "a": ["واحدة", "اثنتان", "ثلاث", "صفر"], "correct": 1, "why": "اثنتان."}, {"group": "الذكاء والمنطق", "cat": "ذكاء ومنطق", "level": "صعب", "pts": 20, "q": "أي عدد إذا ضُرب في نفسه ثم أُضيف إليه 5 يصبح 30؟", "a": ["4", "5", "6", "7"], "correct": 1, "why": "5."}, {"group": "الذكاء والمنطق", "cat": "ذكاء ومنطق", "level": "سهل", "pts": 10, "q": "ما الرقم التالي في المتتابعة: 2، 4، 8، 16، ...؟", "a": ["20", "24", "32", "64"], "correct": 2, "why": "32."}, {"group": "الذكاء والمنطق", "cat": "ذكاء ومنطق", "level": "متوسط", "pts": 15, "q": "إذا كان اليوم الأربعاء، فما اليوم بعد 100 يوم؟", "a": ["الجمعة", "السبت", "الأحد", "الإثنين"], "correct": 0, "why": "الجمعة."}, {"group": "الذكاء والمنطق", "cat": "ذكاء ومنطق", "level": "متوسط", "pts": 15, "q": "ما الشيء الذي له مدن بلا بيوت وأنهار بلا ماء؟", "a": ["الحلم", "الخريطة", "الصحراء", "المرآة"], "correct": 1, "why": "الخريطة."}, {"group": "الذكاء والمنطق", "cat": "ذكاء ومنطق", "level": "صعب", "pts": 20, "q": "3 عمال يبنون جدارًا في 6 أيام، كم يومًا يحتاج 6 عمال لبناء نفس الجدار؟", "a": ["2", "3", "6", "12"], "correct": 1, "why": "3 أيام."}, {"group": "الذكاء والمنطق", "cat": "ذكاء ومنطق", "level": "سهل", "pts": 10, "q": "أي شهر يحتوي على 28 يومًا على الأقل؟", "a": ["فبراير فقط", "كل الشهور", "يوليو", "ديسمبر"], "correct": 1, "why": "كل الشهور."}, {"group": "الذكاء والمنطق", "cat": "ذكاء ومنطق", "level": "متوسط", "pts": 15, "q": "ما العدد الذي يقبل القسمة على 2 و3 و5 معًا؟", "a": ["15", "20", "30", "45"], "correct": 2, "why": "30."}, {"group": "الذكاء والمنطق", "cat": "ذكاء ومنطق", "level": "صعب", "pts": 20, "q": "غرفة بها شمعة وشمعدان ومصباح زيتي، أيها تشعل أولًا؟", "a": ["الشمعة", "المصباح", "عود الثقاب", "الشمعدان"], "correct": 2, "why": "عود الثقاب."}, {"group": "أفلام ومسلسلات", "cat": "أفلام ومسلسلات", "level": "سهل", "pts": 10, "q": "من جسّد شخصية هاري بوتر في سلسلة الأفلام؟", "a": ["إيلايجا وود", "دانيال رادكليف", "توم هولاند", "روبرت باتينسون"], "correct": 1, "why": "دانيال رادكليف."}, {"group": "أفلام ومسلسلات", "cat": "أفلام ومسلسلات", "level": "سهل", "pts": 10, "q": "ما اسم المدرسة السحرية في هاري بوتر؟", "a": ["هوجورتس", "نارنيا", "أزكابان", "أوليمبوس"], "correct": 0, "why": "هوجورتس."}, {"group": "أفلام ومسلسلات", "cat": "أفلام ومسلسلات", "level": "متوسط", "pts": 15, "q": "ما المسلسل الشهير عن أستاذ الكيمياء والتر وايت؟", "a": ["Prison Break", "Breaking Bad", "Better Call Saul", "Ozark"], "correct": 1, "why": "Breaking Bad."}, {"group": "أفلام ومسلسلات", "cat": "أفلام ومسلسلات", "level": "متوسط", "pts": 15, "q": "من أخرج فيلم Inception؟", "a": ["ستيفن سبيلبرج", "كريستوفر نولان", "جيمس كاميرون", "كوينتن تارانتينو"], "correct": 1, "why": "كريستوفر نولان."}, {"group": "أفلام ومسلسلات", "cat": "أفلام ومسلسلات", "level": "صعب", "pts": 20, "q": "في فيلم The Godfather، ما اسم العائلة الرئيسية؟", "a": ["كورليوني", "سابرانو", "لانستر", "تارغاريان"], "correct": 0, "why": "كورليوني."}, {"group": "أفلام ومسلسلات", "cat": "أفلام ومسلسلات", "level": "سهل", "pts": 10, "q": "ما الفيلم الذي يدور حول غرق سفينة تايتانيك؟", "a": ["Avatar", "Titanic", "Dunkirk", "Interstellar"], "correct": 1, "why": "Titanic."}, {"group": "أفلام ومسلسلات", "cat": "أفلام ومسلسلات", "level": "متوسط", "pts": 15, "q": "ما اسم المسلسل الذي يضم ممالك ويستروس؟", "a": ["Vikings", "Game of Thrones", "The Witcher", "Dark"], "correct": 1, "why": "Game of Thrones."}, {"group": "أفلام ومسلسلات", "cat": "أفلام ومسلسلات", "level": "متوسط", "pts": 15, "q": "أي فيلم رسوم متحركة فاز بأوسكار أفضل فيلم رسوم عام 2009؟", "a": ["Toy Story 3", "Up", "Wall-E", "Coco"], "correct": 1, "why": "Up."}, {"group": "أفلام ومسلسلات", "cat": "أفلام ومسلسلات", "level": "صعب", "pts": 20, "q": "من المخرج الياباني الشهير لفيلم Spirited Away؟", "a": ["ماكوتو شينكاي", "هاياو ميازاكي", "ساتوشي كون", "مامورو هوسودا"], "correct": 1, "why": "هاياو ميازاكي."}, {"group": "أفلام ومسلسلات", "cat": "أفلام ومسلسلات", "level": "سهل", "pts": 10, "q": "ما اسم السلسلة التي تضم شخصية Iron Man؟", "a": ["DC", "Marvel", "Star Wars", "Pixar"], "correct": 1, "why": "Marvel."}, {"group": "أفلام ومسلسلات", "cat": "أفلام ومسلسلات", "level": "متوسط", "pts": 15, "q": "ما المسلسل الكوري الشهير عن ألعاب البقاء؟", "a": ["Squid Game", "All of Us Are Dead", "Kingdom", "Glory"], "correct": 0, "why": "Squid Game."}, {"group": "أفلام ومسلسلات", "cat": "أفلام ومسلسلات", "level": "صعب", "pts": 20, "q": "أي فيلم أخرجته بونغ جون هو وفاز بأوسكار أفضل فيلم؟", "a": ["Memories of Murder", "Parasite", "Okja", "Snowpiercer"], "correct": 1, "why": "Parasite."}, {"group": "ألعاب وأنمي", "cat": "أنمي وكرتون", "level": "سهل", "pts": 10, "q": "ما اسم بطل أنمي One Piece؟", "a": ["ناروتو", "لوفي", "غوكو", "إيرين"], "correct": 1, "why": "لوفي."}, {"group": "ألعاب وأنمي", "cat": "أنمي وكرتون", "level": "سهل", "pts": 10, "q": "ما الاسم الحقيقي للمحقق كونان؟", "a": ["شينتشي كودو", "هيجي هاتوري", "كايتو كيد", "توغو موري"], "correct": 0, "why": "شينتشي كودو."}, {"group": "ألعاب وأنمي", "cat": "أنمي وكرتون", "level": "متوسط", "pts": 15, "q": "ما اسم الكرات السبع في دراغون بول؟", "a": ["البوكيبول", "كرات التنين", "حجر الفلاسفة", "الشارينغان"], "correct": 1, "why": "كرات التنين."}, {"group": "ألعاب وأنمي", "cat": "أنمي وكرتون", "level": "متوسط", "pts": 15, "q": "من أشهر شخصية سباك في ألعاب الفيديو؟", "a": ["سونيك", "ماريو", "لينك", "كراش"], "correct": 1, "why": "ماريو."}, {"group": "ألعاب وأنمي", "cat": "أنمي وكرتون", "level": "صعب", "pts": 20, "q": "كم عدد أوسمة الصالة الأساسية في دوري البوكيمون؟", "a": ["6", "8", "10", "12"], "correct": 1, "why": "8 أوسمة."}, {"group": "ألعاب وأنمي", "cat": "أنمي وكرتون", "level": "سهل", "pts": 10, "q": "ما القنفذ الأزرق السريع في الألعاب؟", "a": ["تايلز", "سونيك", "ناكلز", "شادو"], "correct": 1, "why": "سونيك."}, {"group": "ألعاب وأنمي", "cat": "أنمي وكرتون", "level": "متوسط", "pts": 15, "q": "ما اسم قرية ناروتو؟", "a": ["الرمال", "الورق", "الضباب", "الصخرة"], "correct": 1, "why": "كونوها (الورق)."}, {"group": "ألعاب وأنمي", "cat": "أنمي وكرتون", "level": "متوسط", "pts": 15, "q": "في أنمي هجوم العمالقة، ما اسم الجدار الخارجي الأول؟", "a": ["سينا", "روز", "ماريا", "إيمير"], "correct": 2, "why": "سور ماريا."}, {"group": "ألعاب وأنمي", "cat": "أنمي وكرتون", "level": "صعب", "pts": 20, "q": "ما اسم الدفتر الشهير في أنمي Death Note؟", "a": ["مذكرة الموت", "دفتر القدر", "كتاب الظلال", "سجل الأرواح"], "correct": 0, "why": "مذكرة الموت."}, {"group": "ألعاب وأنمي", "cat": "أنمي وكرتون", "level": "سهل", "pts": 10, "q": "ما اسم البوكيمون الأصفر الشهير؟", "a": ["تشارمندر", "بيكاتشو", "سكويرتل", "إيفي"], "correct": 1, "why": "بيكاتشو."}, {"group": "ألعاب وأنمي", "cat": "أنمي وكرتون", "level": "متوسط", "pts": 15, "q": "ما اسم سلسلة الألعاب التي تعتمد على بناء العوالم بالمكعبات؟", "a": ["Roblox", "Minecraft", "Terraria", "Fortnite"], "correct": 1, "why": "Minecraft."}, {"group": "ألعاب وأنمي", "cat": "أنمي وكرتون", "level": "صعب", "pts": 20, "q": "ما اسم الأنمي الذي يدور حول الكيمياء التحويلية؟", "a": ["Bleach", "Fullmetal Alchemist", "Hunter x Hunter", "Gintama"], "correct": 1, "why": "Fullmetal Alchemist."}, {"group": "حفلة وجمعات", "cat": "سباركل بارتي", "level": "سهل", "pts": 10, "q": "تحدي الجرأة السريع: لو حد قالك «ممنوع تضحك 10 ثواني»، إيه أكتر حاجة هتوقعك؟", "a": ["نظرة أصحابي", "نكتة بايخة", "فيديو قطة", "صمت تام"], "correct": 0, "why": "تحدي سباركل بارتي يعتمد على كسر الجمود والضحك الجماعي."}, {"group": "حفلة وجمعات", "cat": "سباركل بارتي", "level": "سهل", "pts": 10, "q": "لعبة «مين أكتر واحد» في القعدة: مين أكتر واحد بيتأخر عن المواعيد؟", "a": ["اللي بيقول أنا في الطريق", "اللي بيصحى بدري", "اللي بيكتب على الجروب", "اللي ساكت طول القعدة"], "correct": 0, "why": "الكلاسيكية الأشهر في أي جمعة أصحاب."}, {"group": "حفلة وجمعات", "cat": "سباركل بارتي", "level": "متوسط", "pts": 15, "q": "لو في حفلة وطُلب منك تختار أغنية تفتح الحماس في 3 ثواني، هتختار إيه؟", "a": ["تراك إيقاعي سريع", "موسيقى هادية للنوم", "نشيد مدرسي", "نشرة أخبار"], "correct": 0, "why": "الإيقاع السريع يرفع طاقة المجموعة فورًا."}, {"group": "حفلة وجمعات", "cat": "سباركل بارتي", "level": "متوسط", "pts": 15, "q": "لعبة «لو خُيّرت»: تعيش أسبوع بدون موبايل ولا أسبوع بدون قهوة/شاي؟", "a": ["بدون موبايل", "بدون قهوة/شاي", "الاتنين صعب", "أختار أسبوع إجازة"], "correct": 0, "why": "سؤال نقاش سريع يولّد تصويتًا فوريًا في الغرفة."}, {"group": "حفلة وجمعات", "cat": "سباركل بارتي", "level": "صعب", "pts": 20, "q": "تحدي الذاكرة الجماعية: لو الفريق كسب الجولة، إيه العقاب اللطيف للفريق الخاسر؟", "a": ["اختيار أكل الجولة الجاية", "شرح سؤال صعب", "تغيير اسم الفريق", "لا يوجد عقاب"], "correct": 2, "why": "تغيير اسم الفريق يحافظ على روح التنافس المرح."}, {"group": "حفلة وجمعات", "cat": "سباركل بارتي", "level": "سهل", "pts": 10, "q": "في لعبة «إكس أو» أو «تحدي السرعة»، إيه أفضل خطوة في البداية؟", "a": ["المنتصف", "الزاوية", "الطرف", "عشوائي"], "correct": 0, "why": "المنتصف يمنح أكبر عدد من الخطوط الممكنة."}, {"group": "حفلة وجمعات", "cat": "سباركل بارتي", "level": "متوسط", "pts": 15, "q": "أسرع تصويت في القعدة: بيتزا ولا شاورما في سهرة التحدي؟", "a": ["شاورما", "بيتزا", "برجر", "كشري"], "correct": 0, "why": "أسئلة الأكل من أكثر الأسئلة تفاعلًا في السهرات."}, {"group": "حفلة وجمعات", "cat": "سباركل بارتي", "level": "سهل", "pts": 10, "q": "تحدي «الحقيقة ولا التحدي»: إيه أسرع اختيار يرفع نقاطك في الجولة؟", "a": ["تحدي المجموعة", "حقيقة سريعة", "تخطي", "مضاعفة"], "correct": 0, "why": "تحدي المجموعة يضيف حماسًا مباشرًا."}, {"group": "حفلة وجمعات", "cat": "سباركل بارتي", "level": "متوسط", "pts": 15, "q": "لو صاحبك نسي إجابة سؤال سهل جدًا في التحدي، إيه رد فعل المجموعة؟", "a": ["هتاف وتشجيع", "تصويت لإعادة السؤال", "خصم نقطة", "تجاهل"], "correct": 0, "why": "روح الجماعة هي جوهر ألعاب الحفلات."}, {"group": "حفلة وجمعات", "cat": "سباركل بارتي", "level": "صعب", "pts": 20, "q": "لعبة «الاسم المشترك»: إيه الكلمة اللي تربط (شاشة + ريموت + فشار)؟", "a": ["سهرة أفلام", "ملعب كورة", "مكتبة", "مطبخ"], "correct": 0, "why": "سهرة أفلام."}, {"group": "حفلة وجمعات", "cat": "سباركل بارتي", "level": "سهل", "pts": 10, "q": "في جولات السهرة، إيه أفضل مدة للتحدي السريع؟", "a": ["5 أسئلة", "50 سؤال", "ساعة كاملة", "يوم كامل"], "correct": 0, "why": "الجولات القصيرة تحافظ على سرعة الإيقاع."}, {"group": "حفلة وجمعات", "cat": "سباركل بارتي", "level": "متوسط", "pts": 15, "q": "لو فريقك متأخر بـ 20 نقطة في آخر سؤال، إيه الخطة؟", "a": ["اختيار سؤال صعب (+20)", "الانسحاب", "تغيير الغرفة", "الانتظار"], "correct": 0, "why": "المخاطرة المحسوبة تقلب النتيجة."}, {"group": "حفلة وجمعات", "cat": "سباركل بارتي", "level": "سهل", "pts": 10, "q": "أفضل وصف لـ «سباركل بارتي» في جملة واحدة؟", "a": ["ألعاب سريعة وتفاعل جماعي", "آلة حاسبة", "قاموس لغوي", "تطبيق طقس"], "correct": 0, "why": "ألعاب سريعة وتفاعل جماعي."}, {"group": "حفلة وجمعات", "cat": "سباركل بارتي", "level": "متوسط", "pts": 15, "q": "في تحدي «خمن الفئة»: (كابتن + عارضة + ركلة جزاء) تشير إلى؟", "a": ["كرة القدم", "الشطرنج", "السباحة", "التنس"], "correct": 0, "why": "كرة القدم."}, {"group": "حفلة وجمعات", "cat": "سباركل بارتي", "level": "صعب", "pts": 20, "q": "في تحدي «خمن الفئة»: (سحابة + كود + قاعدة بيانات) تشير إلى؟", "a": ["البرمجة", "الطبخ", "الزراعة", "النحت"], "correct": 0, "why": "البرمجة."}, {"group": "حفلة وجمعات", "cat": "سباركل بارتي", "level": "سهل", "pts": 10, "q": "لو دخلت غرفة وفيها فريقان متعادلان، إيه الخطوة التالية؟", "a": ["جولة فاصلة", "إغلاق الغرفة", "تصفير النقاط", "الخروج"], "correct": 0, "why": "الجولة الفاصلة تحسم الفائز."}, {"group": "حفلة وجمعات", "cat": "سباركل بارتي", "level": "متوسط", "pts": 15, "q": "أي ميزة تزيد انتشار لعبة جماعية بين الأصدقاء؟", "a": ["مشاركة النتيجة برابط", "إخفاء النتائج", "تعقيد التسجيل", "منع اللعب الجماعي"], "correct": 0, "why": "مشاركة النتيجة برابط ترفع الانتشار."}, {"group": "حفلة وجمعات", "cat": "سباركل بارتي", "level": "صعب", "pts": 20, "q": "ما اسم مكافأة الإجابات المتتالية الصحيحة في التحدي؟", "a": ["سلسلة نارية (Streak)", "تجميد", "خصم", "إعادة"], "correct": 0, "why": "سلسلة نارية (Streak)."}];
+
+const SECTIONS = [
+  {title:"سباركل بارتي (حفلات وجمعات)",subtitle:"تحديات سريعة، تصويت، وكسر جمود",items:[
+    {emoji:"🎉",name:"سباركل بارتي",filterType:"cat",filterVal:"سباركل بارتي",desc:"18 تحدي حفلة"}
+  ]},
+  {title:"الديني",subtitle:"قرآن، سيرة، وثقافة إسلامية",items:[
+    {emoji:"📚",name:"الديني",filterType:"cat",filterVal:"الديني",desc:"15 سؤالاً"}
+  ]},
+  {title:"معلومات عامة",subtitle:"معرفة شاملة مقسمة حسب المجال",items:[
+    {emoji:"🌐",name:"معلومات عامة (شامل)",filterType:"group",filterVal:"معلومات عامة",desc:"46 سؤالاً شاملاً"},
+    {emoji:"🔬",name:"علوم وتكنولوجيا",filterType:"cat",filterVal:"علوم وتكنولوجيا",desc:"12 سؤالاً"},
+    {emoji:"🌍",name:"تاريخ وجغرافيا",filterType:"cat",filterVal:"تاريخ وجغرافيا",desc:"12 سؤالاً"},
+    {emoji:"🎨",name:"فن وثقافة",filterType:"cat",filterVal:"فن وثقافة",desc:"10 أسئلة"},
+    {emoji:"⚽",name:"رياضة",filterType:"cat",filterVal:"رياضة",desc:"12 سؤالاً"}
+  ]},
+  {title:"الذكاء والمنطق",subtitle:"ألغاز، رياضيات، وتفكير سريع",items:[
+    {emoji:"🧠",name:"ذكاء ومنطق",filterType:"cat",filterVal:"ذكاء ومنطق",desc:"12 سؤالاً"}
+  ]},
+  {title:"الترفيه والسينما",subtitle:"أفلام، مسلسلات، وأنمي وألعاب",items:[
+    {emoji:"🎬",name:"أفلام ومسلسلات",filterType:"cat",filterVal:"أفلام ومسلسلات",desc:"12 سؤالاً"},
+    {emoji:"🎮",name:"أنمي وكرتون وألعاب",filterType:"cat",filterVal:"أنمي وكرتون",desc:"12 سؤالاً"}
+  ]}
+];
+
+const CHAT_ROOMS = [
+  {id:"party_room",ic:"🎉",name:"غرفة سباركل بارتي",desc:"تحديات المجموعات والجمعات، تصويت، وكسر جمود",catFilter:"سباركل بارتي",online:290,
+   seed:[{u:"شلة السهرة",t:"10:20",m:"مين جاهز لجولة سباركل بارتي بين فريقين؟"}]},
+  {id:"religion_room",ic:"📖",name:"غرفة تحدي الدين",desc:"مجموعات تتنافس في القرآن والسيرة والثقافة الإسلامية",catFilter:"الديني",online:168,
+   seed:[{u:"فريق النور",t:"10:05",m:"مجموعتنا سجلت 75 نقطة في جولة الدين، مين يقدر ينافس؟"}]},
+  {id:"sports_room",ic:"⚽",name:"غرفة تحدي الرياضة",desc:"مجموعات الكورة والأولمبياد في تحدي مباشر",catFilter:"رياضة",online:214,
+   seed:[{u:"نسور القاهرة",t:"11:12",m:"جاهزين لأي مجموعة تدخل تحدي الرياضة الآن!"}]},
+  {id:"movies_room",ic:"🎬",name:"غرفة تحدي الأفلام والمسلسلات",desc:"منافسة مجموعات على السينما والدراما",catFilter:"أفلام ومسلسلات",online:149,
+   seed:[{u:"نادي السينما",t:"09:30",m:"أسئلة نولان وBreaking Bad كانت نار!"}]},
+  {id:"puzzles_room",ic:"🧩",name:"غرفة تحدي الألغاز والمنطق",desc:"صدام عقول بين المجموعات",catFilter:"ذكاء ومنطق",online:132,
+   seed:[{u:"عقول نَبْراس",t:"12:10",m:"مين حل لغز الـ 6 عمال في أول محاولة؟"}]},
+  {id:"anime_room",ic:"🎮",name:"غرفة الأنمي والألعاب",desc:"مجموعات الأنمي، البوكيمون، والألعاب",catFilter:"أنمي وكرتون",online:118,
+   seed:[{u:"طاقم القش",t:"08:45",m:"نرحب بأي مجموعة في تحدي الأنمي."}]},
+  {id:"general_room",ic:"☕",name:"الديوانية العامة",desc:"تعارف، تحديات شاملة، وسوالف يومية",catFilter:"معلومات عامة",online:256,
+   seed:[{u:"أبطال نَبْراس",t:"10:50",m:"أهلاً بكل المجموعات الجديدة!"}]}
+];
+
+const LEVELS = [
+  {name:"مبتدئ",min:0,max:100},{name:"مستكشف",min:100,max:250},{name:"متمرس",min:250,max:500},
+  {name:"متقدم",min:500,max:900},{name:"خبير نَبْراس",min:900,max:1500},{name:"حكيم التحدي",min:1500,max:99999}
+];
+
+const BADGES = [
+  {id:"first",ic:"🎯",name:"أول جولة",desc:"أكمل تحديًا واحدًا",check:s=>s.rounds>=1},
+  {id:"perfect",ic:"👑",name:"علامة كاملة",desc:"حقق 5 / 5 في جولة",check:s=>s.bestNum===5},
+  {id:"streak3",ic:"🔥",name:"سلسلة نارية",desc:"3 إجابات متتالية صح",check:s=>s.maxStreak>=3},
+  {id:"xp100",ic:"⭐",name:"نجم صاعد",desc:"اجمع 100 نقطة XP",check:s=>s.points>=100},
+  {id:"xp500",ic:"💎",name:"عقل ذهبي",desc:"اجمع 500 نقطة XP",check:s=>s.points>=500},
+  {id:"rounds5",ic:"🏅",name:"مثابر",desc:"أكمل 5 جولات",check:s=>s.rounds>=5}
+];
+
+let tab="home",round=[],idx=0,selected=-1,submitted=false,score=0,roundXP=0,streak=0,maxStreak=0,finished=false;
+let activeFilter={type:"all",val:"كل المجالات",label:"تحدي شامل",roomId:null};
+let activeRoomId=null,liveMsgsCache={},liveSquadsCache={};
+
+const $=s=>document.querySelector(s);
+function get(k,d){try{const v=localStorage.getItem("nebras_"+k);return v!==null?v:d}catch(e){return d}}
+function set(k,v){try{localStorage.setItem("nebras_"+k,String(v))}catch(e){}}
+function escapeHtml(str){return String(str).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function showToast(msg){const t=$("#toast");t.textContent=msg;t.style.display="block";clearTimeout(window._tt);window._tt=setTimeout(()=>{t.style.display="none"},2600)}
+function getUserName(){return get("username","لاعب نَبْراس")}
+function getGroupName(){return get("groupname","فريق نَبْراس")}
+
+function getSquadScores(roomId){
+  if(db && liveSquadsCache[roomId]) return liveSquadsCache[roomId];
+  try{const raw=localStorage.getItem("nebras_squads_"+roomId);if(raw)return JSON.parse(raw)}catch(e){}
+  return [{group:"فريق الصقور",score:120},{group:"أبطال المعرفة",score:95},{group:"نسور التحدي",score:75}];
+}
+function saveSquadScore(roomId,groupName,addPts){
+  const list=getSquadScores(roomId);
+  const existing=list.find(x=>x.group===groupName);
+  if(existing)existing.score+=addPts;else list.push({group:groupName,score:addPts});
+  list.sort((a,b)=>b.score-a.score);
+  try{localStorage.setItem("nebras_squads_"+roomId,JSON.stringify(list.slice(0,12)))}catch(e){}
+  if(db){
+    db.collection("rooms").doc(roomId).collection("squads").doc(groupName).set({
+      group:groupName,score:firebase.firestore.FieldValue.increment(addPts),updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+    },{merge:true}).catch(()=>{});
+  }
+}
+function getRoomMsgs(room){
+  if(db && liveMsgsCache[room.id]) return liveMsgsCache[room.id];
+  try{const s=localStorage.getItem("nebras_chat_"+room.id);if(s)return JSON.parse(s)}catch(e){}
+  return [...room.seed];
+}
+function saveRoomMsgs(roomId,msgs){try{localStorage.setItem("nebras_chat_"+roomId,JSON.stringify(msgs.slice(-40)))}catch(e){}}
+function getStats(){
+  const points=Number(get("points",0))||0,bestNum=Number(String(get("best","0 / 5")).split(" ")[0])||0;
+  const rounds=Number(get("rounds",0))||0,savedMaxStreak=Number(get("maxStreak",0))||0;
+  return{points,bestNum,bestStr:`${bestNum} / 5`,rounds,maxStreak:savedMaxStreak};
+}
+function getLevelInfo(pts){
+  let cur=LEVELS[0];for(const l of LEVELS){if(pts>=l.min)cur=l}
+  const next=LEVELS[LEVELS.indexOf(cur)+1];
+  if(!next)return{name:cur.name,pct:100,label:"وصلت لأعلى مستوى!",nums:`${pts} XP`};
+  return{name:cur.name,pct:Math.min(100,Math.round(((pts-cur.min)/(next.min-cur.min))*100)),label:`المستوى التالي: ${next.name}`,nums:`${pts} / ${next.min} XP`};
+}
+function updateStats(){
+  const s=getStats(),lvl=getLevelInfo(s.points);
+  $("#points").textContent=s.points;$("#level").textContent=lvl.name;$("#best").textContent=s.bestStr;
+  $("#xpLabel").textContent=lvl.label;$("#xpNums").textContent=lvl.nums;$("#xpFill").style.width=lvl.pct+"%";
+  $("#connStatus").textContent=db?"متصل مباشر ●":"الإصدار 0.7";
+}
+function shareWhatsApp(customText){
+  const url=location.href.split("#")[0];
+  const txt=encodeURIComponent(customText||`مجموعتنا «${getGroupName()}» سجلت ${roundXP} XP في تحدي «${activeFilter.label}» على نَبْراس! 🧠🔥
+${url}`);
+  window.open(`https://wa.me/?text=${txt}`,"_blank");
+}
+function nav(){
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  if(tab!=="rooms"){if(roomUnsub){roomUnsub();roomUnsub=null}if(squadUnsub){squadUnsub();squadUnsub=null}}
+  render();
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;if(tab!=="rooms")activeRoomId=null;nav()});
+function start(type="all",val="كل المجالات",label="تحدي شامل",roomId=null,count=5){
+  activeFilter={type,val,label,roomId};
+  let pool=qs;
+  if(type==="cat")pool=qs.filter(x=>x.cat===val);
+  else if(type==="group")pool=qs.filter(x=>x.group===val);
+  if(!pool.length)pool=qs;
+  round=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(count,pool.length));
+  idx=0;score=0;roundXP=0;streak=0;maxStreak=0;selected=-1;submitted=false;finished=false;
+  tab="challenge";nav();
+}
+function subscribeRoom(roomId){
+  if(roomUnsub){roomUnsub();roomUnsub=null}if(squadUnsub){squadUnsub();squadUnsub=null}
+  if(!db)return;
+  roomUnsub=db.collection("rooms").doc(roomId).collection("messages").orderBy("createdAt","asc").limitToLast(40)
+    .onSnapshot(snap=>{liveMsgsCache[roomId]=snap.docs.map(d=>{const x=d.data();return{u:x.u||"لاعب",t:x.t||"",m:x.m||"",me:x.uid===get("uid","")}});if(tab==="rooms"&&activeRoomId===roomId)render()},()=>{});
+  squadUnsub=db.collection("rooms").doc(roomId).collection("squads").orderBy("score","desc").limit(10)
+    .onSnapshot(snap=>{liveSquadsCache[roomId]=snap.docs.map(d=>d.data());if(tab==="rooms"&&activeRoomId===roomId)render()},()=>{});
+}
+function syncLeaderboardScore(pts){
+  if(!db)return;
+  const uid=get("uid","u_"+Math.random().toString(36).slice(2,10));set("uid",uid);
+  db.collection("leaderboard").doc(uid).set({name:getUserName(),group:getGroupName(),points:pts,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{});
+}
+function render(){
+  updateStats();
+  const s=getStats(),v=$("#view");
+  if(tab==="home"){
+    const today=new Date().toISOString().slice(0,10),done=get("daily_done","")===today;
+    v.innerHTML=`
+      <section class="hero">
+        <span class="eyebrow">بنك الأسئلة: ${qs.length} سؤالاً · سباركل بارتي وغرف المجموعات</span>
+        <h2>تحدّوا بعض كمجموعات في حفلات ومجالات متخصصة</h2>
+        <p>ألعاب سباركل بارتي السريعة بجانب الدين والرياضة والأفلام والألغاز والأنمي، مع ترتيب للمجموعات داخل كل غرفة.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="primary" id="startParty">ابدأ سباركل بارتي 🎉</button>
+          <button class="secondary" id="goRooms">غرف تحدي المجموعات 🏆</button>
+          <button class="whatsapp" id="shareHome">ادعُ مجموعتك</button>
+        </div>
+      </section>
+      <div class="daily-banner">
+        <div><b>${done?"✅ أنجزت تحدي اليوم!":"🎁 تحدي اليوم (+20 XP إضافية)"}</b><small>مجموعتك الحالية: ${escapeHtml(getGroupName())}</small></div>
+        ${!done?`<button class="primary" id="dailyBtn" style="padding:8px 12px;font-size:12.5px">ابدأ الآن</button>`:""}
+      </div>
+      ${SECTIONS.map(sec=>`<h2 class="section"><span>${sec.title}</span><small>${sec.subtitle}</small></h2><div class="grid">${sec.items.map(item=>`<button class="category" data-type="${item.filterType}" data-val="${item.filterVal}" data-label="${item.name}"><span class="emoji">${item.emoji}</span><b>${item.name}</b><span>${item.desc}</span></button>`).join("")}</div>`).join("")}`;
+    $("#startParty").onclick=()=>start("cat","سباركل بارتي","سباركل بارتي",null,5);
+    $("#goRooms").onclick=()=>{tab="rooms";activeRoomId=null;nav()};
+    $("#shareHome").onclick=()=>shareWhatsApp(`تعالوا نلعب سباركل بارتي على نَبْراس ونتحدى باقي الفرق! 🔥
+${location.href.split("#")[0]}`);
+    if($("#dailyBtn"))$("#dailyBtn").onclick=()=>start("all","كل المجالات","تحدي اليوم",null,5);
+    v.querySelectorAll("[data-type]").forEach(b=>b.onclick=()=>start(b.dataset.type,b.dataset.val,b.dataset.label,null,5));
+  }
+  if(tab==="challenge"){
+    if(finished){
+      const totalQ=round.length,perfectBonus=score===totalQ?25:0;
+      v.innerHTML=`
+        <div class="empty">
+          <div class="big">${score>=totalQ-1?"🏆":score>=2?"👏":"💪"}</div>
+          <h2>انتهى التحدي!</h2>
+          <p class="muted">${activeFilter.label} · مجموعة: <b>${escapeHtml(getGroupName())}</b></p>
+          <div class="summary-grid">
+            <div class="summary-box"><strong>${score} / ${totalQ}</strong><small>الإجابات الصحيحة</small></div>
+            <div class="summary-box"><strong>+${roundXP}</strong><small>نقاط XP للمجموعة</small></div>
+            <div class="summary-box"><strong>${maxStreak} 🔥</strong><small>أطول سلسلة</small></div>
+          </div>
+          ${perfectBonus?`<div class="panel" style="background:var(--gold-soft);border-color:#ebd08e"><b>👑 مكافأة العلامة الكاملة: <span class="stat-num">+25 XP</span></b></div>`:""}
+          <button class="whatsapp full" style="margin-top:10px" id="waShare">📲 شارك نتيجة مجموعتك على واتساب</button>
+          <div style="display:flex;gap:10px;margin-top:10px">
+            <button class="primary" style="flex:1" id="again">جولة جديدة</button>
+            ${activeFilter.roomId?`<button class="secondary" style="flex:1" id="backRoom">العودة للغرفة</button>`:`<button class="secondary" style="flex:1" id="all">تحدي شامل</button>`}
+          </div>
+        </div>`;
+      $("#waShare").onclick=()=>shareWhatsApp();
+      $("#again").onclick=()=>start(activeFilter.type,activeFilter.val,activeFilter.label,activeFilter.roomId,totalQ);
+      if($("#backRoom"))$("#backRoom").onclick=()=>{tab="rooms";activeRoomId=activeFilter.roomId;nav()};
+      if($("#all"))$("#all").onclick=()=>start("all","كل المجالات","تحدي شامل",null,5);
+      return;
+    }
+    if(!round.length){
+      v.innerHTML=`<div class="empty"><div class="big">🧠</div><h2>جاهز لتحدي المجموعات؟</h2><p class="muted">ابدأ جولة أو ادخل غرفة مجال لتسجيل نقاط مجموعتك.</p><button class="primary" id="begin">ابدأ الجولة</button></div>`;
+      $("#begin").onclick=()=>start("all","كل المجالات","تحدي شامل",null,5);
+      return;
+    }
+    const q=round[idx];
+    v.innerHTML=`
+      <div class="row"><b>السؤال ${idx+1} من ${round.length}</b><div style="display:flex;gap:6px;flex-wrap:wrap">${streak>=2?`<span class="pill streak">🔥 ${streak}</span>`:""}<span class="pill gold">+${q.pts} XP</span><span class="pill">${q.level}</span></div></div>
+      <div class="progress"><i style="width:${((idx+1)/round.length)*100}%"></i></div>
+      <span class="muted">${q.group} · ${q.cat} · ${escapeHtml(getGroupName())}</span>
+      <h2 class="question">${q.q}</h2>
+      ${q.a.map((a,i)=>`<button class="option ${selected===i?"selected":""} ${submitted&&i===q.correct?"correct":submitted&&i===selected?"wrong":""}" data-i="${i}" ${submitted?"disabled":""}>${["أ","ب","ج","د"][i]} — ${a}</button>`).join("")}
+      ${!submitted?`<button class="primary full" id="confirm" ${selected<0?"disabled":""}>تأكيد الإجابة</button>`:
+      `<div class="feedback ${selected===q.correct?"good":"bad"}"><b>${selected===q.correct?"إجابة صحيحة! أحسنت 🎉":"إجابة غير صحيحة — اتعلمت معلومة جديدة!"}</b><p class="muted" style="margin:4px 0 0">${q.why}</p></div><button class="primary full" id="next">${idx===round.length-1?"عرض النتيجة":"السؤال التالي ←"}</button>`}
+    `;
+    v.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{selected=Number(b.dataset.i);render()});
+    if(!submitted){$("#confirm").onclick=()=>{if(selected<0)return;submitted=true;if(selected===q.correct){score++;streak++;if(streak>maxStreak)maxStreak=streak;roundXP+=q.pts+(streak>=2?5:0)}else streak=0;render()}}
+    else{$("#next").onclick=()=>{if(idx===round.length-1){finished=true;if(score===round.length)roundXP+=25;const today=new Date().toISOString().slice(0,10);if(activeFilter.label==="تحدي اليوم"&&get("daily_done","")!==today){roundXP+=20;set("daily_done",today)}const newTotal=s.points+roundXP;set("points",newTotal);set("rounds",s.rounds+1);if(score>s.bestNum)set("best",`${score} / 5`);if(maxStreak>s.maxStreak)set("maxStreak",maxStreak);if(activeFilter.roomId)saveSquadScore(activeFilter.roomId,getGroupName(),roundXP);syncLeaderboardScore(newTotal);render()}else{idx++;selected=-1;submitted=false;render()}}}
+  }
+  if(tab==="rooms"){
+    if(!activeRoomId){
+      v.innerHTML=`
+        <h2 class="section"><span>🏆 غرف تحدي المجموعات</span><small>${CHAT_ROOMS.length} غرف متخصصة</small></h2>
+        <div class="panel" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="muted">اسم مجموعتك الحالية: <b>${escapeHtml(getGroupName())}</b></span>
+          <input id="quickGroupInp" class="input-ctrl" style="flex:1;min-width:160px" placeholder="غيّر اسم مجموعتك..." value="${escapeHtml(getGroupName())}">
+          <button class="secondary" id="saveQuickGroup">حفظ المجموعة</button>
+        </div>
+        ${CHAT_ROOMS.map(r=>`<button class="room-card" data-room="${r.id}"><div class="room-info"><div class="room-ic">${r.ic}</div><div><b>${r.name}</b><small>${r.desc}</small></div></div><span class="pill online">● <span class="stat-num">${r.online}</span></span></button>`).join("")}`;
+      $("#saveQuickGroup").onclick=()=>{const val=$("#quickGroupInp").value.trim();if(!val)return;set("groupname",val);showToast("تم تحديث اسم المجموعة!");render()};
+      v.querySelectorAll("[data-room]").forEach(b=>b.onclick=()=>{activeRoomId=b.dataset.room;if(db)subscribeRoom(activeRoomId);render()});
+    }else{
+      const room=CHAT_ROOMS.find(r=>r.id===activeRoomId)||CHAT_ROOMS[0],msgs=getRoomMsgs(room),squads=getSquadScores(room.id);
+      v.innerHTML=`
+        <div class="row"><div style="display:flex;align-items:center;gap:8px"><button class="secondary" id="backRooms" style="padding:6px 10px">← الغرف</button><b>${room.ic} ${room.name}</b></div><button class="primary" id="startRoomChallenge" style="padding:8px 12px;font-size:12.5px">⚔️ ابدأ تحدي الغرفة (5 أسئلة)</button></div>
+        <div class="panel"><b>🏅 ترتيب المجموعات داخل الغرفة</b><div class="squad-board">${squads.map((sq,i)=>`<div class="squad-item"><span>${i===0?"🥇":i===1?"🥈":i===2?"🥉":"👥"} ${escapeHtml(sq.group)}</span><b class="stat-num">${sq.score} XP</b></div>`).join("")}</div></div>
+        <div class="chat-box"><div class="chat-msgs" id="chatMsgs">${msgs.map(m=>`<div class="msg ${m.me?"me":"other"}"><div class="meta"><span>${escapeHtml(m.u)}</span><span class="stat-num">${escapeHtml(m.t)}</span></div><div>${escapeHtml(m.m)}</div></div>`).join("")}</div>
+        <form class="chat-form" id="chatForm"><input type="text" id="chatInput" placeholder="اكتب باسم ${escapeHtml(getGroupName())}..." maxlength="240" autocomplete="off"><button type="submit" class="primary" style="padding:10px 14px">إرسال</button></form></div>`;
+      const box=$("#chatMsgs");if(box)box.scrollTop=box.scrollHeight;
+      $("#backRooms").onclick=()=>{activeRoomId=null;if(roomUnsub){roomUnsub();roomUnsub=null}if(squadUnsub){squadUnsub();squadUnsub=null}render()};
+      $("#startRoomChallenge").onclick=()=>start("cat",room.catFilter,room.name,room.id,5);
+      $("#chatForm").onsubmit=e=>{e.preventDefault();const inp=$("#chatInput"),txt=inp.value.trim();if(!txt)return;const now=new Date(),tStr=`${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`,sender=`${getUserName()} (${getGroupName()})`;
+        if(db){let uid=get("uid","");if(!uid){uid="u_"+Math.random().toString(36).slice(2,10);set("uid",uid)}db.collection("rooms").doc(room.id).collection("messages").add({uid,u:sender,t:tStr,m:txt,createdAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>showToast("تعذر الإرسال"));inp.value=""}
+        else{msgs.push({u:sender,t:tStr,m:txt,me:true});saveRoomMsgs(room.id,msgs);render()}};
+    }
+  }
+  if(tab==="leaders"){
+    const board=[{ic:"🥇",name:"فريق الصقور",pts:950,me:false},{ic:"🥈",name:"أبطال المعرفة",pts:870,me:false},{ic:"🥉",name:"نسور التحدي",pts:540,me:false},{ic:"⭐",name:`${getGroupName()} (${getUserName()})`,pts:s.points,me:true}].sort((a,b)=>b.pts-a.pts);
+    v.innerHTML=`<h2 class="section">🏆 لوحة المتصدرين</h2><div id="leaderList">${board.map(x=>`<div class="leader ${x.me?"me":""}"><strong>${x.ic} ${escapeHtml(x.name)}</strong><b>${x.pts} XP</b></div>`).join("")}</div><button class="whatsapp full" style="margin-top:12px" id="shareRank">شارك ترتيب مجموعتك وتحدى الفرق 🚀</button>`;
+    $("#shareRank").onclick=()=>shareWhatsApp(`مجموعتنا «${getGroupName()}» في نَبْراس بـ ${s.points} XP! مين يقدر يسبقنا؟ 🔥
+${location.href.split("#")[0]}`);
+    if(db){db.collection("leaderboard").orderBy("points","desc").limit(20).get().then(snap=>{if(snap.empty)return;const rows=snap.docs.map((d,i)=>{const x=d.data();return`<div class="leader ${d.id===get("uid","")?"me":""}"><strong>${i===0?"🥇":i===1?"🥈":i===2?"🥉":"⭐"} ${escapeHtml(x.group||"فريق")} · ${escapeHtml(x.name||"لاعب")}</strong><b>${x.points||0} XP</b></div>`}).join("");const el=$("#leaderList");if(el)el.innerHTML=rows}).catch(()=>{})}
+  }
+  if(tab==="profile"){
+    const lvl=getLevelInfo(s.points),unlockedCount=BADGES.filter(b=>b.check(s)).length;
+    v.innerHTML=`
+      <div class="empty" style="padding:18px 12px 10px"><div class="big">👤</div><h2 style="margin:4px 0">${escapeHtml(getUserName())}</h2><span class="pill gold">${lvl.name} · ${escapeHtml(getGroupName())}</span></div>
+      <div class="panel"><label class="muted"><b>اسمك واسم مجموعتك:</b></label><input type="text" class="input-ctrl full" style="margin-top:6px" id="nameInp" value="${escapeHtml(getUserName())}" maxlength="20" placeholder="اسم اللاعب"><div style="display:flex;gap:8px;margin-top:8px"><input type="text" class="input-ctrl" style="flex:1" id="groupInp" value="${escapeHtml(getGroupName())}" maxlength="24" placeholder="اسم المجموعة"><button class="primary" id="saveName">حفظ</button></div></div>
+      <div class="panel"><div class="row"><span>إجمالي النقاط (XP)</span><b class="stat-num">${s.points}</b></div><hr style="border:0;border-top:1px solid var(--line);margin:10px 0"><div class="row"><span>عدد الجولات المكتملة</span><b class="stat-num">${s.rounds}</b></div><hr style="border:0;border-top:1px solid var(--line);margin:10px 0"><div class="row"><span>أفضل جولة</span><b class="stat-num">${s.bestStr}</b></div><hr style="border:0;border-top:1px solid var(--line);margin:10px 0"><div class="row"><span>أطول سلسلة صحيحة</span><b class="stat-num">${s.maxStreak} 🔥</b></div></div>
+      <h2 class="section"><span>🏅 الشارات</span><small class="stat-num">${unlockedCount} / ${BADGES.length}</small></h2>
+      <div class="badges">${BADGES.map(b=>{const ok=b.check(s);return`<div class="badge ${ok?"unlocked":""}"><span class="ic">${b.ic}</span><b>${b.name}</b><small>${b.desc}</small></div>`}).join("")}</div>
+      <button class="secondary full" style="margin-top:16px" id="reset">إعادة ضبط بيانات التجربة</button>`;
+    $("#saveName").onclick=()=>{const n=$("#nameInp").value.trim(),g=$("#groupInp").value.trim();if(n)set("username",n);if(g)set("groupname",g);syncLeaderboardScore(s.points);showToast("تم حفظ البيانات!");render()};
+    $("#reset").onclick=()=>{if(confirm("هل تريد مسح جميع النقاط والشارات؟")){["points","best","rounds","maxStreak","daily_done"].forEach(k=>set(k,k==="best"?"0 / 5":0));CHAT_ROOMS.forEach(r=>{try{localStorage.removeItem("nebras_chat_"+r.id);localStorage.removeItem("nebras_squads_"+r.id)}catch(e){}});render()}};
+  }
+}
+render();
+if("serviceWorker" in navigator&&location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body>
+</html>
