@@ -1,0 +1,11 @@
+{
+  "name": "نَبْراس | NEBRAS",
+  "short_name": "نَبْراس",
+  "description": "اختبر معلوماتك وتحدى عقلك مع نَبْراس",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#111d35",
+  "theme_color": "#111d35",
+  "dir": "rtl",
+  "lang": "ar"
+}
