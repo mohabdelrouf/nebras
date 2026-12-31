@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111d35">
-<meta name="description" content="نَبْراس - اختبر معلوماتك وتحدى عقلك في أقسام متنوعة تشمل الديني والمعلومات العامة والأفلام والمسلسلات">
+<meta name="description" content="نَبْراس - اختبر معلوماتك، تحدى أصحابك، وشارك في غرف المحادثات المباشرة">
 <link rel="manifest" href="manifest.webmanifest">
 <title>نَبْراس | NEBRAS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@ button{font:inherit;cursor:pointer;border:0;transition:transform .1s ease, opaci
 button:active{transform:scale(.98)}
 button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .app{
-  max-width:900px;
+  max-width:920px;
   margin:auto;
   min-height:100vh;
   background:var(--card);
@@ -50,19 +50,19 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 header{
   background:linear-gradient(160deg,#0e192e,#1b2d4d);
   color:#fff;
-  padding:20px 22px 18px;
+  padding:18px 20px 16px;
 }
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{
-  width:48px;height:48px;border-radius:15px;
+  width:46px;height:46px;border-radius:14px;
   background:linear-gradient(135deg,#f3cd75,#d9a438);
   color:var(--navy);
   display:grid;place-items:center;
-  font-size:26px;font-weight:800;
+  font-size:25px;font-weight:800;
   box-shadow:0 6px 16px rgba(232,185,85,.25);
 }
-.brand h1{font-size:24px;margin:0;line-height:1.2;font-weight:800}
+.brand h1{font-size:23px;margin:0;line-height:1.2;font-weight:800}
 .brand small{color:#b9c6dc;font-size:12px}
 .tag{
   font-size:11px;font-weight:700;
@@ -74,118 +74,164 @@ header{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:10px;
-  margin-top:18px;
+  margin-top:16px;
   background:rgba(255,255,255,.06);
   border:1px solid rgba(255,255,255,.08);
   border-radius:14px;
-  padding:11px 12px;
+  padding:10px 12px;
 }
 .stats div{text-align:center}
 .stats small{display:block;color:#b9c6dc;font-size:11px}
-.stats strong{font-size:18px;color:var(--gold);font-weight:800}
+.stats strong{font-size:17px;color:var(--gold);font-weight:800}
 .ltr,#points,#best,#xpNums,.summary-box strong,.leader b,.pill.gold,.pill.streak,.stat-num{
   direction:ltr;unicode-bidi:isolate;display:inline-block
 }
-.xp-wrap{margin-top:12px}
-.xp-meta{display:flex;justify-content:space-between;font-size:11px;color:#cfd9ea;margin-bottom:5px}
+.xp-wrap{margin-top:10px}
+.xp-meta{display:flex;justify-content:space-between;font-size:11px;color:#cfd9ea;margin-bottom:4px}
 .xp-bar{height:7px;background:rgba(255,255,255,.14);border-radius:10px;overflow:hidden}
 .xp-bar i{display:block;height:100%;background:linear-gradient(90deg,#d9a438,#f7d787);border-radius:10px;transition:width .4s ease}
 nav{
-  display:flex;gap:7px;padding:12px 14px;
+  display:flex;gap:6px;padding:10px 12px;
   border-bottom:1px solid var(--line);
   position:sticky;top:0;background:#fff;z-index:10;
+  overflow-x:auto;
 }
 nav button{
-  flex:1;padding:10px 6px;border-radius:11px;
-  background:#f0f3f8;color:#4e5b70;font-size:13px;font-weight:700;
+  flex:1;min-width:66px;padding:9px 6px;border-radius:11px;
+  background:#f0f3f8;color:#4e5b70;font-size:12.5px;font-weight:700;
+  white-space:nowrap;
 }
 nav button.active{background:var(--navy2);color:#fff}
-main{padding:20px 18px 36px;flex:1}
+main{padding:18px 16px 36px;flex:1}
 .hero{
   background:linear-gradient(135deg,#172746,#243e65);
-  color:#fff;padding:24px;border-radius:20px;margin-bottom:22px;
-  position:relative;overflow:hidden;
+  color:#fff;padding:22px;border-radius:20px;margin-bottom:18px;
 }
 .hero .eyebrow{color:var(--gold);font-size:12px;font-weight:700}
-.hero h2{font-size:24px;margin:6px 0;font-weight:800}
-.hero p{color:#d2dced;margin:0 0 18px;font-size:14px}
+.hero h2{font-size:23px;margin:6px 0;font-weight:800}
+.hero p{color:#d2dced;margin:0 0 16px;font-size:13.5px}
 .primary{
   background:linear-gradient(135deg,#f0c563,#d9a438);
-  color:#142038;font-weight:800;border-radius:12px;padding:12px 18px;
+  color:#142038;font-weight:800;border-radius:12px;padding:11px 16px;
 }
-.secondary{background:#edf1f6;color:#26344c;font-weight:700;border-radius:12px;padding:11px 16px}
+.secondary{background:#edf1f6;color:#26344c;font-weight:700;border-radius:12px;padding:10px 14px}
+.whatsapp{background:#25D366;color:#fff;font-weight:800;border-radius:12px;padding:11px 16px}
 .full{width:100%}
-h2.section{font-size:19px;margin:20px 0 10px;font-weight:800;display:flex;align-items:center;justify-content:space-between}
-h2.section small{font-size:12px;color:var(--muted);font-weight:600}
+h2.section{font-size:18px;margin:20px 0 10px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2.section small{font-size:11.5px;color:var(--muted);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .category{
-  padding:15px 14px;border:1px solid var(--line);
+  padding:14px 13px;border:1px solid var(--line);
   border-radius:15px;background:#fff;text-align:right;
   display:flex;flex-direction:column;gap:2px;
 }
 .category:hover{border-color:#c6d1e2;background:#fafbfe}
-.category b{font-size:14px;color:var(--ink)}
-.category span{font-size:11.5px;color:var(--muted)}
-.emoji{font-size:24px;margin-bottom:2px}
-.group-badge{
-  font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;
-  background:#eef2f8;color:#3d4d66;display:inline-block;margin-bottom:6px;align-self:flex-start;
-}
-.panel{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;background:#fff}
-.muted{color:var(--muted);font-size:13px}
+.category b{font-size:13.5px;color:var(--ink)}
+.category span{font-size:11px;color:var(--muted)}
+.emoji{font-size:23px;margin-bottom:2px}
+.panel{border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;background:#fff}
+.muted{color:var(--muted);font-size:12.5px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.progress{height:7px;background:#e8edf4;border-radius:8px;overflow:hidden;margin:10px 0 16px}
+.progress{height:7px;background:#e8edf4;border-radius:8px;overflow:hidden;margin:10px 0 15px}
 .progress i{display:block;height:100%;background:var(--gold);transition:width .3s ease}
-.question{font-size:20px;line-height:1.6;margin:10px 0 16px;font-weight:700}
+.question{font-size:19.5px;line-height:1.6;margin:10px 0 15px;font-weight:700}
 .option{
   display:block;width:100%;text-align:right;
   background:#f5f7fa;border:1.5px solid #e1e6ee;
-  border-radius:13px;padding:13px 14px;margin:9px 0;
-  color:var(--ink);font-size:15px;font-weight:600;
+  border-radius:13px;padding:12px 14px;margin:8px 0;
+  color:var(--ink);font-size:14.5px;font-weight:600;
 }
 .option.selected{border-color:#3b7dd8;background:#edf5ff}
 .option.correct{border-color:var(--green);background:var(--green-soft);color:#0f5c3e}
 .option.wrong{border-color:var(--red);background:var(--red-soft);color:#8f2424}
-.feedback{padding:14px;border-radius:13px;background:#f1f4f8;margin:13px 0;border:1px solid var(--line)}
+.feedback{padding:13px;border-radius:13px;background:#f1f4f8;margin:12px 0;border:1px solid var(--line)}
 .feedback.good{background:var(--green-soft);border-color:#bfe8d6}
 .feedback.bad{background:var(--red-soft);border-color:#f2c9c9}
 .feedback b{display:block;margin-bottom:4px}
 .pill{
-  font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:30px;
+  font-size:11px;font-weight:700;padding:4px 9px;border-radius:30px;
   background:#edf1f6;color:#3d4d66;
 }
 .pill.gold{background:var(--gold-soft);color:#8a610c}
 .pill.streak{background:#fff0e6;color:#b84d0a}
+.pill.online{background:#e7f8ef;color:#147a4d}
 .leader{
   display:flex;align-items:center;justify-content:space-between;
-  padding:13px 14px;background:#f6f8fb;border:1px solid var(--line);
+  padding:12px 14px;background:#f6f8fb;border:1px solid var(--line);
   border-radius:13px;margin:8px 0;
 }
 .leader.me{background:var(--gold-soft);border-color:#ebd08e}
-.leader strong{font-size:14px}
 .badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .badge{
   border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;
   background:#f8fafc;opacity:.55;
 }
 .badge.unlocked{background:var(--gold-soft);border-color:#e8c776;opacity:1}
-.badge .ic{font-size:26px;display:block;margin-bottom:4px}
-.badge b{font-size:13px;display:block}
+.badge .ic{font-size:25px;display:block;margin-bottom:4px}
+.badge b{font-size:12.5px;display:block}
 .badge small{font-size:11px;color:var(--muted)}
-.empty{text-align:center;padding:30px 12px}
-.empty .big{font-size:52px}
-.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
-.summary-box{background:#f5f7fa;border:1px solid var(--line);border-radius:12px;padding:12px 8px}
-.summary-box strong{display:block;font-size:19px;color:var(--navy)}
+.empty{text-align:center;padding:26px 12px}
+.empty .big{font-size:48px}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.summary-box{background:#f5f7fa;border:1px solid var(--line);border-radius:12px;padding:11px 6px}
+.summary-box strong{display:block;font-size:18px;color:var(--navy)}
 .summary-box small{font-size:11px;color:var(--muted)}
 .note-box{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;padding:12px;font-size:12px;color:#475569;margin-top:12px}
-footer{text-align:center;color:#8792a3;font-size:11px;padding:16px;border-top:1px solid var(--line)}
+.daily-banner{
+  background:linear-gradient(135deg,#fff8e6,#fef1cc);
+  border:1px solid #efd083;border-radius:15px;padding:13px 15px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;
+}
+.daily-banner b{color:#7c5206;font-size:13.5px;display:block}
+.daily-banner small{color:#9a6b14;font-size:11.5px}
+
+/* Chat Rooms Styles */
+.room-card{
+  border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:10px;text-align:right;width:100%;
+}
+.room-card:hover{border-color:#c6d1e2;background:#fafbfe}
+.room-info{display:flex;align-items:center;gap:12px}
+.room-ic{
+  width:44px;height:44px;border-radius:12px;background:#f0f3f8;
+  display:grid;place-items:center;font-size:22px;flex-shrink:0;
+}
+.room-info b{display:block;font-size:14px;color:var(--ink)}
+.room-info small{display:block;font-size:11.5px;color:var(--muted)}
+.chat-box{
+  border:1px solid var(--line);border-radius:16px;background:#f8fafc;
+  display:flex;flex-direction:column;height:380px;overflow:hidden;margin-top:10px;
+}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.5;user-select:text}
+.msg.other{background:#fff;border:1px solid var(--line);align-self:flex-start;border-top-right-radius:4px}
+.msg.me{background:var(--navy2);color:#fff;align-self:flex-end;border-top-left-radius:4px}
+.msg .meta{display:flex;justify-content:space-between;gap:10px;font-size:10.5px;opacity:.75;margin-bottom:3px;font-weight:700}
+.chat-form{
+  display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid var(--line);
+}
+.chat-form input{
+  flex:1;border:1px solid #d7dee9;border-radius:11px;padding:10px 12px;
+  font:inherit;font-size:13.5px;outline:none;user-select:text;
+}
+.chat-form input:focus{border-color:var(--navy2)}
+.name-input{
+  border:1px solid #d7dee9;border-radius:11px;padding:9px 12px;
+  font:inherit;font-size:13.5px;width:100%;margin-top:6px;user-select:text;
+}
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:var(--navy);color:#fff;padding:10px 18px;border-radius:30px;
+  font-size:13px;font-weight:700;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25);
+  display:none;
+}
+footer{text-align:center;color:#8792a3;font-size:11px;padding:14px;border-top:1px solid var(--line)}
 @media(min-width:650px){
-  main{padding:26px 30px}
+  main{padding:24px 28px}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .badges{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .hero{padding:30px}
-  .question{font-size:22px}
+  .hero{padding:28px}
 }
 </style>
 </head>
@@ -200,7 +246,7 @@ footer{text-align:center;color:#8792a3;font-size:11px;padding:16px;border-top:1p
         <small>NEBRAS · نوّر عقلك</small>
       </div>
     </div>
-    <span class="tag">الإصدار 0.3</span>
+    <span class="tag" id="connStatus">الإصدار 0.5</span>
   </div>
   <div class="stats">
     <div><small>نقاط الخبرة (XP)</small><strong id="points">0</strong></div>
@@ -216,15 +262,43 @@ footer{text-align:center;color:#8792a3;font-size:11px;padding:16px;border-top:1p
 <nav>
   <button class="active" data-tab="home">الرئيسية</button>
   <button data-tab="challenge">التحدي</button>
+  <button data-tab="rooms">الغرف</button>
   <button data-tab="leaders">المتصدرون</button>
   <button data-tab="profile">حسابي</button>
 </nav>
 
 <main id="view"></main>
-<footer>نَبْراس © 2026 · نظام النقاط والمستويات والشارات مفعّل محليًا على الجهاز</footer>
+<footer>نَبْراس © 2026 · مسابقات، غرف محادثات، ومشاركة التحدي</footer>
 </div>
+<div class="toast" id="toast"></div>
 
+<!-- Firebase Compat SDK (Optional live sync when you paste your config below) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
+// === لتفعيل الدردشة ولوحة المتصدرين المباشرة (Real-Time) ===
+// أنشئ مشروع مجاني على console.firebase.google.com ثم الصق بيانات firebaseConfig هنا:
+const FIREBASE_CONFIG = null;
+/* مثال:
+const FIREBASE_CONFIG = {
+  apiKey: "AIza...",
+  authDomain: "your-app.firebaseapp.com",
+  projectId: "your-app",
+  storageBucket: "your-app.appspot.com",
+  messagingSenderId: "123456",
+  appId: "1:123456:web:abc"
+};
+*/
+
+let db = null;
+let roomUnsub = null;
+if (FIREBASE_CONFIG && window.firebase) {
+  try {
+    firebase.initializeApp(FIREBASE_CONFIG);
+    db = firebase.firestore();
+  } catch(e) { console.warn("Firebase init error:", e); }
+}
+
 const qs = [
   // === 1. القسم الديني ===
   {group:"الديني",cat:"الديني",level:"سهل",pts:10,q:"كم عدد أركان الإسلام؟",a:["4","5","6","7"],correct:1,why:"أركان الإسلام خمسة: الشهادتان، الصلاة، الزكاة، الصوم، والحج لمن استطاع."},
@@ -270,7 +344,14 @@ const qs = [
   {group:"أفلام ومسلسلات",cat:"أفلام ومسلسلات",level:"سهل",pts:10,q:"ما اسم المدرسة السحرية التي يدرس فيها هاري بوتر؟",a:["هوجورتس","نارنيا","أزكابان","أوليمبوس"],correct:0,why:"مدرسة هوجورتس للسحر والشعوذة هي المسرح الرئيسي لأحداث السلسلة."},
   {group:"أفلام ومسلسلات",cat:"أفلام ومسلسلات",level:"متوسط",pts:15,q:"ما اسم المسلسل الشهير الذي تدور أحداثه حول أستاذ كيمياء يُدعى «والتر وايت»؟",a:["Prison Break","Breaking Bad","Better Call Saul","Ozark"],correct:1,why:"Breaking Bad يروي تحوّل أستاذ الكيمياء والتر وايت إلى أحد أخطر تجار المخدرات."},
   {group:"أفلام ومسلسلات",cat:"أفلام ومسلسلات",level:"متوسط",pts:15,q:"من أخرج فيلم الخيال العلمي الشهير «Inception»؟",a:["ستيفن سبيلبرج","كريستوفر نولان","جيمس كاميرون","كوينتن تارانتينو"],correct:1,why:"فيلم Inception (2010) من تأليف وإخراج كريستوفر نولان."},
-  {group:"أفلام ومسلسلات",cat:"أفلام ومسلسلات",level:"صعب",pts:20,q:"ما اسم مدينة المافيا أو المقر العائلي الخيالي لآل كورليوني في فيلم The Godfather؟",a:["شيكاغو","نيويورك","ميامي","بوسطن"],correct:1,why:"تدور الأحداث الرئيسية لعائلة كورليوني في مدينة نيويورك."}
+  {group:"أفلام ومسلسلات",cat:"أفلام ومسلسلات",level:"صعب",pts:20,q:"ما اسم المدينة التي تدور فيها الأحداث الرئيسية لعائلة كورليوني في فيلم The Godfather؟",a:["شيكاغو","نيويورك","ميامي","بوسطن"],correct:1,why:"تدور الأحداث الرئيسية لعائلة كورليوني في مدينة نيويورك."},
+
+  // === 5. أنمي وكرتون ===
+  {group:"ألعاب وأنمي",cat:"أنمي وكرتون",level:"سهل",pts:10,q:"ما اسم الشخصية الرئيسية في أنمي «ون بيس» (One Piece)؟",a:["ناروتو","لوفي","غوكو","إيرين"],correct:1,why:"مونكي دي لوفي هو قائد طاقم قبعة القش وبطل سلسلة ون بيس."},
+  {group:"ألعاب وأنمي",cat:"أنمي وكرتون",level:"سهل",pts:10,q:"في أنمي «المحقق كونان»، ما الاسم الحقيقي لكونان؟",a:["شينتشي كودو","هيجي هاتوري","كايتو كيد","توغو موري"],correct:0,why:"كونان هو في الحقيقة المحقق الشاب شينتشي كودو بعد تقلّص حجمه."},
+  {group:"ألعاب وأنمي",cat:"أنمي وكرتون",level:"متوسط",pts:15,q:"ما اسم الكرة التي تجمع الأمنيات السبع في أنمي «دراغون بول»؟",a:["البوكيبول","كرات التنين","حجر الفلاسفة","الشارينغان"],correct:1,why:"عند جمع كرات التنين السبع يظهر التنين شينرون لتحقيق الأمنية."},
+  {group:"ألعاب وأنمي",cat:"أنمي وكرتون",level:"متوسط",pts:15,q:"في عالم «ألعاب الفيديو»، من هي الشخصية الشهيرة التي تعمل سباكًا وترتدي قبعة حمراء؟",a:["سونيك","ماريو","لينك","كراش"],correct:1,why:"ماريو من نينتندو هو أشهر شخصية في تاريخ ألعاب الفيديو."},
+  {group:"ألعاب وأنمي",cat:"أنمي وكرتون",level:"صعب",pts:20,q:"كم عدد جواهر أو حلبات الصالة (Badges) الأساسية المطلوبة عادة لدخول دوري البوكيمون في كل منطقة؟",a:["6","8","10","12"],correct:1,why:"يحتاج المدرب عادةً لجمع 8 أوسمة (Badges) للتأهل إلى دوري البوكيمون."}
 ];
 
 const SECTIONS = [
@@ -300,12 +381,28 @@ const SECTIONS = [
     ]
   },
   {
-    title: "أفلام ومسلسلات",
-    subtitle: "سينما ودراما عالمية",
+    title: "الترفيه والسينما",
+    subtitle: "أفلام، مسلسلات، وأنمي",
     items: [
-      {emoji:"🎬", name:"أفلام ومسلسلات", filterType:"cat", filterVal:"أفلام ومسلسلات", desc:"5 أسئلة"}
+      {emoji:"🎬", name:"أفلام ومسلسلات", filterType:"cat", filterVal:"أفلام ومسلسلات", desc:"5 أسئلة"},
+      {emoji:"🎮", name:"أنمي وكرتون وألعاب", filterType:"cat", filterVal:"أنمي وكرتون", desc:"5 أسئلة"}
     ]
   }
+];
+
+const CHAT_ROOMS = [
+  {id:"general", ic:"☕", name:"الديوانية العامة", desc:"دردشة مفتوحة، تعارف، وسوالف يومية", online:124,
+   seed:[{u:"سالم", t:"10:15", m:"أهلاً بالجميع في نَبْراس! مين جاب 5/5 النهارده؟"},{u:"نور", t:"10:17", m:"لسه جايب 4/5 في قسم الذكاء والمنطق 😄"}]},
+  {id:"movies", ic:"🎬", name:"عشّاق الأفلام والمسلسلات", desc:"ترشيحات، مراجعات، ومناقشة النهايات", online:89,
+   seed:[{u:"كريم", t:"09:40", m:"لو عجبكم Inception، إيه الفيلم اللي تنصحوني بيه شبهه؟"},{u:"منة", t:"09:42", m:"جرّب Interstellar أو Shutter Island!"}]},
+  {id:"religion", ic:"📖", name:"ركن المعرفة الدينية", desc:"معلومات دينية، قصص، وأسئلة ثقافية", online:63,
+   seed:[{u:"أحمد", t:"08:20", m:"معلومة اليوم: سورة البقرة 286 آية وهي أطول سورة في القرآن."}]},
+  {id:"puzzles", ic:"🧩", name:"تحدي الألغاز والفوازير", desc:"ارمِ فزورة وخلي الشباب يحلوها", online:97,
+   seed:[{u:"يوسف", t:"11:05", m:"فزورة: حاجة بتشوفها في الدقيقة مرتين وفي القرن مرة، إيه هي؟"},{u:"سارة", t:"11:06", m:"حرف القاف! صح كده؟"}]},
+  {id:"sports", ic:"⚽", name:"الاستوديو الرياضي", desc:"كورة، دوري الأبطال، وتوقعات المباريات", online:142,
+   seed:[{u:"عمر", t:"12:00", m:"مين متوقع مفاجآت في ماتشات الأسبوع ده؟"}]},
+  {id:"tech", ic:"💻", name:"تقنية وبرمجة وذكاء اصطناعي", desc:"موبايلات، تطبيقات، وأحدث الأخبار", online:51,
+   seed:[{u:"طارق", t:"07:50", m:"التطبيق شغال بسرعة جدًا على الموبايل."}]}
 ];
 
 const LEVELS = [
@@ -328,10 +425,35 @@ const BADGES = [
 
 let tab="home", round=[], idx=0, selected=-1, submitted=false, score=0, roundXP=0, streak=0, maxStreak=0, finished=false;
 let activeFilter = {type:"all", val:"كل المجالات", label:"تحدي شامل"};
+let activeRoomId = null;
+let liveMsgsCache = {};
 
 const $=s=>document.querySelector(s);
 function get(k,d){try{const v=localStorage.getItem("nebras_"+k);return v!==null?v:d}catch(e){return d}}
 function set(k,v){try{localStorage.setItem("nebras_"+k,String(v))}catch(e){}}
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function showToast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>{t.style.display="none"}, 2600);
+}
+function getUserName(){ return get("username", "لاعب نَبْراس"); }
+
+function getRoomMsgs(room){
+  if (db && liveMsgsCache[room.id]) return liveMsgsCache[room.id];
+  try{
+    const saved = localStorage.getItem("nebras_chat_"+room.id);
+    if(saved) return JSON.parse(saved);
+  }catch(e){}
+  return [...room.seed];
+}
+function saveRoomMsgs(roomId, msgs){
+  try{localStorage.setItem("nebras_chat_"+roomId, JSON.stringify(msgs.slice(-40)))}catch(e){}
+}
 
 function getStats(){
   const points = Number(get("points", 0)) || 0;
@@ -360,13 +482,34 @@ function updateStats(){
   $("#xpLabel").textContent = lvl.label;
   $("#xpNums").textContent = lvl.nums;
   $("#xpFill").style.width = lvl.pct + "%";
+  $("#connStatus").textContent = db ? "متصل مباشر ●" : "الإصدار 0.5";
+}
+
+function shareResult(customText){
+  const url = location.href.split("#")[0];
+  const txt = customText || `أنا بلعب نَبْراس ووصلت لمستوى «${getLevelInfo(getStats().points).name}» بمجموع ${getStats().points} XP! تقدر تكسر رقمي؟ 🔥\n${url}`;
+  if(navigator.share){
+    navigator.share({title:"نَبْراس | تحدي المعلومات", text:txt, url}).catch(()=>{});
+  } else {
+    navigator.clipboard?.writeText(txt).then(()=>showToast("تم نسخ رابط التحدي للمشاركة!")).catch(()=>{});
+  }
+}
+function shareWhatsApp(customText){
+  const url = location.href.split("#")[0];
+  const txt = encodeURIComponent(customText || `جبت ${score}/5 في تحدي «${activeFilter.label}» على تطبيق نَبْراس! 🧠🔥\nتقدر تجيب أكتر مني؟\n${url}`);
+  window.open(`https://wa.me/?text=${txt}`, "_blank");
 }
 
 function nav(){
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active", b.dataset.tab===tab));
+  if(tab!=="rooms" && roomUnsub){ roomUnsub(); roomUnsub = null; }
   render();
 }
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;nav()});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  tab=b.dataset.tab;
+  if(tab!=="rooms") activeRoomId = null;
+  nav();
+});
 
 function start(type="all", val="كل المجالات", label="تحدي شامل"){
   activeFilter = {type, val, label};
@@ -379,19 +522,74 @@ function start(type="all", val="كل المجالات", label="تحدي شامل
   tab="challenge"; nav();
 }
 
+function checkDaily(){
+  const today = new Date().toISOString().slice(0,10);
+  const done = get("daily_done", "") === today;
+  return {today, done};
+}
+
+function syncLeaderboardScore(pts){
+  if(!db) return;
+  const uid = get("uid", "u_" + Math.random().toString(36).slice(2,10));
+  set("uid", uid);
+  db.collection("leaderboard").doc(uid).set({
+    name: getUserName(),
+    points: pts,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }, {merge:true}).catch(()=>{});
+}
+
+function subscribeRoom(roomId){
+  if(roomUnsub){ roomUnsub(); roomUnsub = null; }
+  if(!db) return;
+  roomUnsub = db.collection("rooms").doc(roomId).collection("messages")
+    .orderBy("createdAt", "asc").limitToLast(40)
+    .onSnapshot(snap => {
+      liveMsgsCache[roomId] = snap.docs.map(d=>{
+        const data = d.data();
+        return {u:data.u||"لاعب", t:data.t||"", m:data.m||"", me:data.uid===get("uid","")};
+      });
+      if(tab==="rooms" && activeRoomId===roomId) renderChatMessagesOnly(roomId);
+    }, ()=>{});
+}
+function renderChatMessagesOnly(roomId){
+  const box = $("#chatMsgs");
+  if(!box) return;
+  const room = CHAT_ROOMS.find(r=>r.id===roomId);
+  const msgs = getRoomMsgs(room);
+  box.innerHTML = msgs.map(m=>`
+    <div class="msg ${m.me?"me":"other"}">
+      <div class="meta"><span>${escapeHtml(m.u)}</span><span class="stat-num">${escapeHtml(m.t)}</span></div>
+      <div>${escapeHtml(m.m)}</div>
+    </div>`).join("");
+  box.scrollTop = box.scrollHeight;
+}
+
 function render(){
   updateStats();
   const s = getStats();
   const v = $("#view");
 
   if(tab==="home"){
+    const daily = checkDaily();
     v.innerHTML = `
       <section class="hero">
-        <span class="eyebrow">تحدي اليوم · 5 أسئلة متنوعة</span>
+        <span class="eyebrow">تحدي اليوم · 40 سؤالاً و6 غرف محادثات</span>
         <h2>هل أنت أذكى مما تتوقع؟</h2>
-        <p>تحديات مرتّبة في أقسام واضحة: الديني، معلومات عامة، الذكاء والمنطق، وأفلام ومسلسلات.</p>
-        <button class="primary" id="start">ابدأ تحدي شامل ←</button>
+        <p>تحديات مرتّبة: الديني، معلومات عامة، الذكاء والمنطق، أفلام ومسلسلات، وأنمي — مع غرف دردشة وتحدي الأصدقاء.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="primary" id="start">ابدأ تحدي شامل ←</button>
+          <button class="secondary" id="goRooms">غرف المحادثات 💬</button>
+          <button class="whatsapp" id="shareHome">تحدى أصحابك</button>
+        </div>
       </section>
+      <div class="daily-banner">
+        <div>
+          <b>${daily.done ? "✅ أنجزت تحدي اليوم!" : "🎁 تحدي اليوم (+20 XP إضافية)"}</b>
+          <small>${daily.done ? "ارجع بكرة لمكافأة جديدة، أو العب أي قسم الآن." : "أكمل جولة شاملة اليوم واكسب مكافأة فورية."}</small>
+        </div>
+        ${!daily.done ? `<button class="primary" id="dailyBtn" style="padding:8px 12px;font-size:12.5px">ابدأ الآن</button>` : ""}
+      </div>
       ${SECTIONS.map(sec=>`
         <h2 class="section"><span>${sec.title}</span><small>${sec.subtitle}</small></h2>
         <div class="grid">
@@ -402,15 +600,11 @@ function render(){
               <span>${item.desc}</span>
             </button>`).join("")}
         </div>
-      `).join("")}
-      <div class="panel" style="margin-top:22px">
-        <b>⚡ كيف تُحسب النقاط؟</b>
-        <p class="muted" style="margin:6px 0 0">
-          سهل: <b class="stat-num">10 XP</b> · متوسط: <b class="stat-num">15 XP</b> · صعب: <b class="stat-num">20 XP</b><br>
-          + مكافأة <b class="stat-num">+5 XP</b> لكل إجابة متتالية صحيحة (Streak) + <b class="stat-num">+25 XP</b> للعلامة الكاملة <span class="stat-num">5 / 5</span>.
-        </p>
-      </div>`;
+      `).join("")}`;
     $("#start").onclick = () => start("all", "كل المجالات", "تحدي شامل");
+    $("#goRooms").onclick = () => { tab="rooms"; activeRoomId=null; nav(); };
+    $("#shareHome").onclick = () => shareWhatsApp(`جرب لعبة نَبْراس الجديدة وتحداني في المعلومات العامة والألغاز والأفلام! 🧠🔥\n${location.href.split("#")[0]}`);
+    if($("#dailyBtn")) $("#dailyBtn").onclick = () => start("all", "كل المجالات", "تحدي اليوم");
     v.querySelectorAll("[data-type]").forEach(b=>{
       b.onclick = () => start(b.dataset.type, b.dataset.val, b.dataset.label);
     });
@@ -419,6 +613,8 @@ function render(){
   if(tab==="challenge"){
     if(finished){
       const perfectBonus = score===5 ? 25 : 0;
+      const daily = checkDaily();
+      const gotDaily = (activeFilter.label==="تحدي اليوم" && !daily.done) ? 20 : 0;
       v.innerHTML = `
         <div class="empty">
           <div class="big">${score>=4?"🏆":score>=2?"👏":"💪"}</div>
@@ -430,11 +626,14 @@ function render(){
             <div class="summary-box"><strong>${maxStreak} 🔥</strong><small>أطول سلسلة</small></div>
           </div>
           ${perfectBonus?`<div class="panel" style="background:var(--gold-soft);border-color:#ebd08e"><b>👑 مكافأة العلامة الكاملة: <span class="stat-num">+25 XP</span></b></div>`:""}
-          <div style="display:flex;gap:10px;margin-top:16px">
+          ${gotDaily?`<div class="panel" style="background:#e7f8ef;border-color:#b7e7ce"><b>🎁 مكافأة تحدي اليوم: <span class="stat-num">+20 XP</span></b></div>`:""}
+          <button class="whatsapp full" style="margin-top:10px" id="waShare">📲 تحدى أصحابك على واتساب بالنتيجة</button>
+          <div style="display:flex;gap:10px;margin-top:10px">
             <button class="primary" style="flex:1" id="again">العب نفس القسم</button>
             <button class="secondary" style="flex:1" id="all">تحدي شامل</button>
           </div>
         </div>`;
+      $("#waShare").onclick = () => shareWhatsApp();
       $("#again").onclick = () => start(activeFilter.type, activeFilter.val, activeFilter.label);
       $("#all").onclick = () => start("all", "كل المجالات", "تحدي شامل");
       return;
@@ -487,8 +686,7 @@ function render(){
           score++;
           streak++;
           if(streak>maxStreak) maxStreak = streak;
-          const bonus = streak>=2 ? 5 : 0;
-          roundXP += q.pts + bonus;
+          roundXP += q.pts + (streak>=2 ? 5 : 0);
         } else {
           streak = 0;
         }
@@ -499,13 +697,103 @@ function render(){
         if(idx===round.length-1){
           finished = true;
           if(score===5) roundXP += 25;
-          set("points", s.points + roundXP);
+          const daily = checkDaily();
+          if(activeFilter.label==="تحدي اليوم" && !daily.done){
+            roundXP += 20;
+            set("daily_done", daily.today);
+          }
+          const newTotal = s.points + roundXP;
+          set("points", newTotal);
           set("rounds", s.rounds + 1);
           if(score > s.bestNum) set("best", `${score} / 5`);
           if(maxStreak > s.maxStreak) set("maxStreak", maxStreak);
+          syncLeaderboardScore(newTotal);
           render();
         } else {
           idx++; selected=-1; submitted=false; render();
+        }
+      };
+    }
+  }
+
+  if(tab==="rooms"){
+    if(!activeRoomId){
+      v.innerHTML = `
+        <h2 class="section"><span>💬 غرف المحادثات</span><small>${db?"بث مباشر مفعل ●":"وضع محلي / جاهز للربط"}</small></h2>
+        <p class="muted" style="margin-top:0">اختَر الغرفة اللي تناسب جوّك وتناقش مع الشباب في المواضيع المفضلة ليك.</p>
+        ${CHAT_ROOMS.map(r=>`
+          <button class="room-card" data-room="${r.id}">
+            <div class="room-info">
+              <div class="room-ic">${r.ic}</div>
+              <div>
+                <b>${r.name}</b>
+                <small>${r.desc}</small>
+              </div>
+            </div>
+            <span class="pill online">● <span class="stat-num">${r.online}</span></span>
+          </button>
+        `).join("")}
+        ${!db ? `<div class="note-box"><b>لتفعيل الدردشة الحقيقية بين كل المستخدمين:</b> الصق إعدادات <code>FIREBASE_CONFIG</code> في أعلى كود <code>index.html</code>. الكود جاهز ومربوط بالكامل!</div>` : ""}
+      `;
+      v.querySelectorAll("[data-room]").forEach(b=>{
+        b.onclick = () => {
+          activeRoomId = b.dataset.room;
+          if(db) subscribeRoom(activeRoomId);
+          render();
+        };
+      });
+    } else {
+      const room = CHAT_ROOMS.find(r=>r.id===activeRoomId) || CHAT_ROOMS[0];
+      const msgs = getRoomMsgs(room);
+      v.innerHTML = `
+        <div class="row">
+          <div style="display:flex;align-items:center;gap:8px">
+            <button class="secondary" id="backRooms" style="padding:6px 10px">← رجوع</button>
+            <b>${room.ic} ${room.name}</b>
+          </div>
+          <span class="pill online">● <span class="stat-num">${room.online}</span></span>
+        </div>
+        <div class="chat-box">
+          <div class="chat-msgs" id="chatMsgs">
+            ${msgs.map(m=>`
+              <div class="msg ${m.me?"me":"other"}">
+                <div class="meta"><span>${escapeHtml(m.u)}</span><span class="stat-num">${escapeHtml(m.t)}</span></div>
+                <div>${escapeHtml(m.m)}</div>
+              </div>
+            `).join("")}
+          </div>
+          <form class="chat-form" id="chatForm">
+            <input type="text" id="chatInput" placeholder="اكتب رسالتك هنا..." maxlength="240" autocomplete="off">
+            <button type="submit" class="primary" style="padding:10px 14px">إرسال</button>
+          </form>
+        </div>
+      `;
+      const box = $("#chatMsgs");
+      if(box) box.scrollTop = box.scrollHeight;
+      $("#backRooms").onclick = () => {
+        activeRoomId = null;
+        if(roomUnsub){ roomUnsub(); roomUnsub = null; }
+        render();
+      };
+      $("#chatForm").onsubmit = (e) => {
+        e.preventDefault();
+        const inp = $("#chatInput");
+        const txt = inp.value.trim();
+        if(!txt) return;
+        const now = new Date();
+        const tStr = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+        if(db){
+          let uid = get("uid", "");
+          if(!uid){ uid = "u_" + Math.random().toString(36).slice(2,10); set("uid", uid); }
+          db.collection("rooms").doc(room.id).collection("messages").add({
+            uid, u: getUserName(), t: tStr, m: txt,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          }).catch(()=>showToast("تعذر إرسال الرسالة، تأكد من الاتصال"));
+          inp.value = "";
+        } else {
+          msgs.push({u:getUserName(), t:tStr, m:txt, me:true});
+          saveRoomMsgs(room.id, msgs);
+          render();
         }
       };
     }
@@ -516,14 +804,29 @@ function render(){
       {ic:"🥇", name:"عبقري التحدي", pts:950, me:false},
       {ic:"🥈", name:"ملك المعلومات", pts:870, me:false},
       {ic:"🥉", name:"عقل ذهبي", pts:540, me:false},
-      {ic:"⭐", name:"أنت", pts:s.points, me:true}
+      {ic:"⭐", name:getUserName(), pts:s.points, me:true}
     ].sort((a,b)=>b.pts-a.pts);
 
     v.innerHTML = `
       <h2 class="section">🏆 لوحة المتصدرين</h2>
-      <p class="muted">ترتيب توضيحي محلي على جهازك — سيتم ربطه بترتيب سحابي حقيقي لاحقًا.</p>
-      ${board.map(x=>`<div class="leader ${x.me?"me":""}"><strong>${x.ic} ${x.name}</strong><b>${x.pts} XP</b></div>`).join("")}
+      <p class="muted">${db ? "ترتيب مباشر من السحابة." : "ترتيب توضيحي محلي على جهازك — يتحوّل لمباشر عند إضافة FIREBASE_CONFIG."}</p>
+      <div id="leaderList">${board.map(x=>`<div class="leader ${x.me?"me":""}"><strong>${x.ic} ${escapeHtml(x.name)}</strong><b>${x.pts} XP</b></div>`).join("")}</div>
+      <button class="whatsapp full" style="margin-top:12px" id="shareRank">شارك ترتيبك وتحدى أصحابك 🚀</button>
     `;
+    $("#shareRank").onclick = () => shareResult();
+    if(db){
+      db.collection("leaderboard").orderBy("points","desc").limit(20).get().then(snap=>{
+        if(snap.empty) return;
+        const rows = snap.docs.map((d,i)=>{
+          const data = d.data();
+          const ic = i===0?"🥇":i===1?"🥈":i===2?"🥉":"⭐";
+          const me = d.id === get("uid","");
+          return `<div class="leader ${me?"me":""}"><strong>${ic} ${escapeHtml(data.name||"لاعب")}</strong><b>${data.points||0} XP</b></div>`;
+        }).join("");
+        const el = $("#leaderList");
+        if(el) el.innerHTML = rows;
+      }).catch(()=>{});
+    }
   }
 
   if(tab==="profile"){
@@ -532,8 +835,15 @@ function render(){
     v.innerHTML = `
       <div class="empty" style="padding:18px 12px 10px">
         <div class="big">👤</div>
-        <h2 style="margin:4px 0">لاعب نَبْراس</h2>
+        <h2 style="margin:4px 0">${escapeHtml(getUserName())}</h2>
         <span class="pill gold">${lvl.name}</span>
+      </div>
+      <div class="panel">
+        <label class="muted"><b>اسمك في الغرف والمتصدرين:</b></label>
+        <div style="display:flex;gap:8px;margin-top:6px">
+          <input type="text" class="name-input" id="nameInp" style="margin-top:0" value="${escapeHtml(getUserName())}" maxlength="20">
+          <button class="primary" id="saveName">حفظ</button>
+        </div>
       </div>
       <div class="panel">
         <div class="row"><span>إجمالي النقاط (XP)</span><b class="stat-num">${s.points}</b></div>
@@ -551,14 +861,20 @@ function render(){
           return `<div class="badge ${ok?"unlocked":""}"><span class="ic">${b.ic}</span><b>${b.name}</b><small>${b.desc}</small></div>`;
         }).join("")}
       </div>
-      <div class="note-box">
-        <b>الخصوصية وحفظ البيانات:</b> يحفظ نَبْراس نقاطك ومستواك محليًا على جهازك فقط دون إرسال أي بيانات شخصية إلى خوادم خارجية.
-      </div>
       <button class="secondary full" style="margin-top:16px" id="reset">إعادة ضبط بيانات التجربة</button>
     `;
+    $("#saveName").onclick = () => {
+      const val = $("#nameInp").value.trim();
+      if(!val) return;
+      set("username", val);
+      syncLeaderboardScore(s.points);
+      showToast("تم حفظ الاسم بنجاح!");
+      render();
+    };
     $("#reset").onclick = () => {
       if(confirm("هل تريد مسح جميع النقاط والشارات؟")){
-        ["points","best","rounds","maxStreak"].forEach(k=>set(k, k==="best"?"0 / 5":0));
+        ["points","best","rounds","maxStreak","daily_done"].forEach(k=>set(k, k==="best"?"0 / 5":0));
+        CHAT_ROOMS.forEach(r=>{try{localStorage.removeItem("nebras_chat_"+r.id)}catch(e){}});
         render();
       }
     };

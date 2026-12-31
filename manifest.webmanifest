@@ -1,7 +1,7 @@
 {
   "name": "نَبْراس | NEBRAS",
   "short_name": "نَبْراس",
-  "description": "اختبر معلوماتك وتحدى عقلك مع نَبْراس",
+  "description": "مسابقات، معلومات عامة، وغرف محادثات",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#111d35",
