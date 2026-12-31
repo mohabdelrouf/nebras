@@ -155,7 +155,15 @@ footer{text-align:center;color:#8792a3;font-size:11px;padding:14px;border-top:1p
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const FIREBASE_CONFIG = null;
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAsJdPUVKrAjBpi_C95siq1XbX9zyTD_kk",
+  authDomain: "raouf-5d623.firebaseapp.com",
+  projectId: "raouf-5d623",
+  storageBucket: "raouf-5d623.firebasestorage.app",
+  messagingSenderId: "172227702657",
+  appId: "1:172227702657:web:ab5288682aafc5a7e78280",
+  measurementId: "G-LM7452HG1L"
+};
 
 let db = null, roomUnsub = null, squadUnsub = null;
 if (FIREBASE_CONFIG && window.firebase) {
