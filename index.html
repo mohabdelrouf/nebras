@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111d35">
-<meta name="description" content="نَبْراس - اختبر معلوماتك وتحدى عقلك">
+<meta name="description" content="نَبْراس - اختبر معلوماتك وتحدى عقلك في أقسام متنوعة تشمل الديني والمعلومات العامة والأفلام والمسلسلات">
 <link rel="manifest" href="manifest.webmanifest">
 <title>نَبْراس | NEBRAS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,6 +83,9 @@ header{
 .stats div{text-align:center}
 .stats small{display:block;color:#b9c6dc;font-size:11px}
 .stats strong{font-size:18px;color:var(--gold);font-weight:800}
+.ltr,#points,#best,#xpNums,.summary-box strong,.leader b,.pill.gold,.pill.streak,.stat-num{
+  direction:ltr;unicode-bidi:isolate;display:inline-block
+}
 .xp-wrap{margin-top:12px}
 .xp-meta{display:flex;justify-content:space-between;font-size:11px;color:#cfd9ea;margin-bottom:5px}
 .xp-bar{height:7px;background:rgba(255,255,255,.14);border-radius:10px;overflow:hidden}
@@ -112,7 +115,8 @@ main{padding:20px 18px 36px;flex:1}
 }
 .secondary{background:#edf1f6;color:#26344c;font-weight:700;border-radius:12px;padding:11px 16px}
 .full{width:100%}
-h2.section{font-size:19px;margin:18px 0 12px;font-weight:800}
+h2.section{font-size:19px;margin:20px 0 10px;font-weight:800;display:flex;align-items:center;justify-content:space-between}
+h2.section small{font-size:12px;color:var(--muted);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .category{
   padding:15px 14px;border:1px solid var(--line);
@@ -123,6 +127,10 @@ h2.section{font-size:19px;margin:18px 0 12px;font-weight:800}
 .category b{font-size:14px;color:var(--ink)}
 .category span{font-size:11.5px;color:var(--muted)}
 .emoji{font-size:24px;margin-bottom:2px}
+.group-badge{
+  font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;
+  background:#eef2f8;color:#3d4d66;display:inline-block;margin-bottom:6px;align-self:flex-start;
+}
 .panel{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;background:#fff}
 .muted{color:var(--muted);font-size:13px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -170,6 +178,7 @@ h2.section{font-size:19px;margin:18px 0 12px;font-weight:800}
 .summary-box{background:#f5f7fa;border:1px solid var(--line);border-radius:12px;padding:12px 8px}
 .summary-box strong{display:block;font-size:19px;color:var(--navy)}
 .summary-box small{font-size:11px;color:var(--muted)}
+.note-box{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;padding:12px;font-size:12px;color:#475569;margin-top:12px}
 footer{text-align:center;color:#8792a3;font-size:11px;padding:16px;border-top:1px solid var(--line)}
 @media(min-width:650px){
   main{padding:26px 30px}
@@ -191,7 +200,7 @@ footer{text-align:center;color:#8792a3;font-size:11px;padding:16px;border-top:1p
         <small>NEBRAS · نوّر عقلك</small>
       </div>
     </div>
-    <span class="tag">الإصدار 0.2</span>
+    <span class="tag">الإصدار 0.3</span>
   </div>
   <div class="stats">
     <div><small>نقاط الخبرة (XP)</small><strong id="points">0</strong></div>
@@ -199,7 +208,7 @@ footer{text-align:center;color:#8792a3;font-size:11px;padding:16px;border-top:1p
     <div><small>أفضل جولة</small><strong id="best">0 / 5</strong></div>
   </div>
   <div class="xp-wrap">
-    <div class="xp-meta"><span id="xpLabel">التقدم نحو المستوى التالي</span><span id="xpNums">0 / 100</span></div>
+    <div class="xp-meta"><span id="xpLabel">التقدم نحو المستوى التالي</span><span id="xpNums">0 / 100 XP</span></div>
     <div class="xp-bar"><i id="xpFill" style="width:0%"></i></div>
   </div>
 </header>
@@ -217,56 +226,86 @@ footer{text-align:center;color:#8792a3;font-size:11px;padding:16px;border-top:1p
 
 <script>
 const qs = [
-  // ذكاء ومنطق
-  {cat:"ذكاء ومنطق",level:"متوسط",pts:15,q:"لو تجاوزت الشخص الموجود في المركز الثاني في سباق، هتبقى في المركز الكام؟",a:["الأول","الثاني","الثالث","الأخير"],correct:1,why:"أنت أخذت مكان الشخص الذي كان في المركز الثاني، فأصبحت أنت في المركز الثاني."},
-  {cat:"ذكاء ومنطق",level:"سهل",pts:10,q:"ما الشيء الذي يزداد كلما أخذت منه؟",a:["المال","الحفرة","الوقت","الكتاب"],correct:1,why:"كلما حفرت وأخذت من التراب، زاد حجم الحفرة."},
-  {cat:"ذكاء ومنطق",level:"صعب",pts:20,q:"عائلة مكونة من أب وأم و4 أبناء، ولكل ابن أخت واحدة فقط. كم عدد أفراد العائلة؟",a:["6","7","10","8"],correct:1,why:"الأخت واحدة فقط وهي أخت لجميع الأبناء الأربعة: أب + أم + 4 أبناء + بنت واحدة = 7."},
-  {cat:"ذكاء ومنطق",level:"متوسط",pts:15,q:"إذا كان لديك 3 تفاحات وأخذت منها تفاحتين، فكم تفاحة معك؟",a:["واحدة","اثنتان","ثلاث","صفر"],correct:1,why:"أنت «أخذت» تفاحتين، فالتفاحتان اللتان أخذتهما هما معك الآن."},
-  {cat:"ذكاء ومنطق",level:"صعب",pts:20,q:"أي عدد إذا ضربته في نفسه ثم أضفت إليه 5 يصبح الناتج 30؟",a:["4","5","6","7"],correct:1,why:"5 × 5 = 25، وعند إضافة 5 يصبح الناتج 30."},
+  // === 1. القسم الديني ===
+  {group:"الديني",cat:"الديني",level:"سهل",pts:10,q:"كم عدد أركان الإسلام؟",a:["4","5","6","7"],correct:1,why:"أركان الإسلام خمسة: الشهادتان، الصلاة، الزكاة، الصوم، والحج لمن استطاع."},
+  {group:"الديني",cat:"الديني",level:"سهل",pts:10,q:"ما أطول سورة في القرآن الكريم؟",a:["آل عمران","البقرة","النساء","المائدة"],correct:1,why:"سورة البقرة هي أطول سورة في القرآن الكريم (286 آية)."},
+  {group:"الديني",cat:"الديني",level:"متوسط",pts:15,q:"في أي عام هجري فُرض صيام شهر رمضان؟",a:["الأول","الثاني","الثالث","الرابع"],correct:1,why:"فُرض صيام شهر رمضان في السنة الثانية من الهجرة."},
+  {group:"الديني",cat:"الديني",level:"متوسط",pts:15,q:"ما السورة التي تسمى «قلب القرآن»؟",a:["الفاتحة","يس","الرحمن","الإخلاص"],correct:1,why:"سورة يس معروفة بتسميتها «قلب القرآن»."},
+  {group:"الديني",cat:"الديني",level:"صعب",pts:20,q:"كم عدد السور في القرآن الكريم؟",a:["112","114","116","120"],correct:1,why:"عدد سور القرآن الكريم 114 سورة."},
 
-  // علوم وتكنولوجيا
-  {cat:"علوم وتكنولوجيا",level:"سهل",pts:10,q:"أي كوكب يُعرف بالكوكب الأحمر؟",a:["الزهرة","المريخ","عطارد","المشتري"],correct:1,why:"المريخ يبدو أحمر بسبب أكاسيد الحديد الموجودة على سطحه."},
-  {cat:"علوم وتكنولوجيا",level:"سهل",pts:10,q:"ماذا تعني CPU في الحاسوب؟",a:["وحدة المعالجة المركزية","ذاكرة التخزين","كرت الشاشة","نظام التشغيل"],correct:0,why:"CPU اختصار لوحدة المعالجة المركزية، وهي تنفذ التعليمات وتعالج البيانات."},
-  {cat:"علوم وتكنولوجيا",level:"متوسط",pts:15,q:"ما الغاز الذي يشكل النسبة الأكبر من الغلاف الجوي للأرض؟",a:["الأكسجين","ثاني أكسيد الكربون","النيتروجين","الهيدروجين"],correct:2,why:"النيتروجين يشكل نحو 78% من الغلاف الجوي، بينما الأكسجين نحو 21%."},
-  {cat:"علوم وتكنولوجيا",level:"متوسط",pts:15,q:"كم عدد البتات (Bits) في البايت الواحد (Byte)؟",a:["4","8","16","32"],correct:1,why:"البايت الواحد يتكون من 8 بتات."},
-  {cat:"علوم وتكنولوجيا",level:"صعب",pts:20,q:"أي عضو في جسم الإنسان يستهلك أكبر نسبة من الطاقة مقارنة بوزنه؟",a:["القلب","الكبد","الدماغ","الرئتان"],correct:2,why:"الدماغ يمثل نحو 2% من وزن الجسم لكنه يستهلك قرابة 20% من طاقته."},
+  // === 2. المعلومات العامة ===
+  {group:"معلومات عامة",cat:"علوم وتكنولوجيا",level:"سهل",pts:10,q:"أي كوكب يُعرف بالكوكب الأحمر؟",a:["الزهرة","المريخ","عطارد","المشتري"],correct:1,why:"المريخ يبدو أحمر بسبب أكاسيد الحديد الموجودة على سطحه."},
+  {group:"معلومات عامة",cat:"علوم وتكنولوجيا",level:"سهل",pts:10,q:"ماذا تعني CPU في الحاسوب؟",a:["وحدة المعالجة المركزية","ذاكرة التخزين","كرت الشاشة","نظام التشغيل"],correct:0,why:"CPU اختصار لوحدة المعالجة المركزية، وهي تنفذ التعليمات وتعالج البيانات."},
+  {group:"معلومات عامة",cat:"علوم وتكنولوجيا",level:"متوسط",pts:15,q:"ما الغاز الذي يشكل النسبة الأكبر من الغلاف الجوي للأرض؟",a:["الأكسجين","ثاني أكسيد الكربون","النيتروجين","الهيدروجين"],correct:2,why:"النيتروجين يشكل نحو 78% من الغلاف الجوي، بينما الأكسجين نحو 21%."},
+  {group:"معلومات عامة",cat:"علوم وتكنولوجيا",level:"متوسط",pts:15,q:"كم عدد البتات (Bits) في البايت الواحد (Byte)؟",a:["4","8","16","32"],correct:1,why:"البايت الواحد يتكون من 8 بتات."},
+  {group:"معلومات عامة",cat:"علوم وتكنولوجيا",level:"صعب",pts:20,q:"أي عضو في جسم الإنسان يستهلك أكبر نسبة من الطاقة مقارنة بوزنه؟",a:["القلب","الكبد","الدماغ","الرئتان"],correct:2,why:"الدماغ يمثل نحو 2% من وزن الجسم لكنه يستهلك قرابة 20% من طاقته."},
 
-  // تاريخ وجغرافيا
-  {cat:"تاريخ وجغرافيا",level:"سهل",pts:10,q:"في أي دولة تقع أهرامات الجيزة؟",a:["السودان","العراق","مصر","المغرب"],correct:2,why:"تقع أهرامات الجيزة في مصر، غرب القاهرة."},
-  {cat:"تاريخ وجغرافيا",level:"سهل",pts:10,q:"ما أكبر محيط على سطح الأرض؟",a:["الأطلسي","الهندي","الهادئ","المتجمد الشمالي"],correct:2,why:"المحيط الهادئ هو الأكبر مساحة بين محيطات العالم."},
-  {cat:"تاريخ وجغرافيا",level:"متوسط",pts:15,q:"ما عاصمة اليابان؟",a:["أوساكا","طوكيو","كيوتو","هيروشيما"],correct:1,why:"طوكيو هي عاصمة اليابان وأكبر مدنها."},
-  {cat:"تاريخ وجغرافيا",level:"متوسط",pts:15,q:"أي قناة تربط بين البحر الأبيض المتوسط والبحر الأحمر؟",a:["قناة بنما","قناة السويس","مضيق جبل طارق","مضيق هرمز"],correct:1,why:"قناة السويس في مصر تربط بين البحر المتوسط والبحر الأحمر."},
-  {cat:"تاريخ وجغرافيا",level:"صعب",pts:20,q:"ما القارة التي لا تحتوي على أي صحراء حارة أو رملية تقليدية؟",a:["أوروبا","أستراليا","أمريكا الجنوبية","إفريقيا"],correct:0,why:"أوروبا هي القارة الوحيدة التي لا تضم صحراء رملية حارة كبرى."},
+  {group:"معلومات عامة",cat:"تاريخ وجغرافيا",level:"سهل",pts:10,q:"في أي دولة تقع أهرامات الجيزة؟",a:["السودان","العراق","مصر","المغرب"],correct:2,why:"تقع أهرامات الجيزة في مصر، غرب القاهرة."},
+  {group:"معلومات عامة",cat:"تاريخ وجغرافيا",level:"سهل",pts:10,q:"ما أكبر محيط على سطح الأرض؟",a:["الأطلسي","الهندي","الهادئ","المتجمد الشمالي"],correct:2,why:"المحيط الهادئ هو الأكبر مساحة بين محيطات العالم."},
+  {group:"معلومات عامة",cat:"تاريخ وجغرافيا",level:"متوسط",pts:15,q:"ما عاصمة اليابان؟",a:["أوساكا","طوكيو","كيوتو","هيروشيما"],correct:1,why:"طوكيو هي عاصمة اليابان وأكبر مدنها."},
+  {group:"معلومات عامة",cat:"تاريخ وجغرافيا",level:"متوسط",pts:15,q:"أي قناة تربط بين البحر الأبيض المتوسط والبحر الأحمر؟",a:["قناة بنما","قناة السويس","مضيق جبل طارق","مضيق هرمز"],correct:1,why:"قناة السويس في مصر تربط بين البحر المتوسط والبحر الأحمر."},
+  {group:"معلومات عامة",cat:"تاريخ وجغرافيا",level:"صعب",pts:20,q:"ما القارة التي لا تحتوي على أي صحراء حارة أو رملية تقليدية؟",a:["أوروبا","أستراليا","أمريكا الجنوبية","إفريقيا"],correct:0,why:"أوروبا هي القارة الوحيدة التي لا تضم صحراء رملية حارة كبرى."},
 
-  // رياضة
-  {cat:"رياضة",level:"سهل",pts:10,q:"كم لاعبًا من الفريق الواحد يبدأ مباراة كرة القدم داخل الملعب؟",a:["9","10","11","12"],correct:2,why:"يبدأ كل فريق المباراة بـ11 لاعبًا، بمن فيهم حارس المرمى."},
-  {cat:"رياضة",level:"سهل",pts:10,q:"كم دقيقة مدة شوطي مباراة كرة القدم الأصليين بدون وقت بدل ضائع؟",a:["80","90","100","120"],correct:1,why:"تتكون المباراة من شوطين مدة كل منهما 45 دقيقة بإجمالي 90 دقيقة."},
-  {cat:"رياضة",level:"متوسط",pts:15,q:"كم مرة تُقام دورة الألعاب الأولمبية الصيفية عادةً؟",a:["كل سنتين","كل 3 سنوات","كل 4 سنوات","كل 5 سنوات"],correct:2,why:"تُقام الألعاب الأولمبية الصيفية كل أربع سنوات."},
-  {cat:"رياضة",level:"متوسط",pts:15,q:"في أي رياضة يُستخدم مصطلح «سلام دانك» (Slam Dunk)؟",a:["التنس","كرة السلة","الكرة الطائرة","كرة اليد"],correct:1,why:"مصطلح سلام دانك يُستخدم في كرة السلة عند إدخال الكرة مباشرة بقوة في السلة."},
-  {cat:"رياضة",level:"صعب",pts:20,q:"ما الدولة التي فازت بأول بطولة كأس عالم لكرة القدم عام 1930؟",a:["البرازيل","الأرجنتين","أوروغواي","إيطاليا"],correct:2,why:"أوروغواي استضافت وفازت بأول نسخة لكأس العالم عام 1930."},
+  {group:"معلومات عامة",cat:"فن وثقافة",level:"سهل",pts:10,q:"ما اللغة الرسمية في البرازيل؟",a:["الإسبانية","البرتغالية","الفرنسية","الإنجليزية"],correct:1,why:"البرتغالية هي اللغة الرسمية في البرازيل."},
+  {group:"معلومات عامة",cat:"فن وثقافة",level:"متوسط",pts:15,q:"من الذي رسم لوحة الموناليزا؟",a:["بيكاسو","فان جوخ","ليوناردو دا فينشي","مايكل أنجلو"],correct:2,why:"ليوناردو دا فينشي هو رسام الموناليزا المعروضة في متحف اللوفر."},
+  {group:"معلومات عامة",cat:"فن وثقافة",level:"متوسط",pts:15,q:"كم عدد ألوان قوس قزح الأساسية التقليدية؟",a:["5","6","7","8"],correct:2,why:"يتكون قوس قزح تقليديًا من 7 ألوان."},
+  {group:"معلومات عامة",cat:"فن وثقافة",level:"سهل",pts:10,q:"ما الأداة التي تُستخدم لقياس شدة الصوت؟",a:["الديسيبل","الأوم","الفولت","الهرتز"],correct:0,why:"الديسيبل هو وحدة قياس شدة الصوت، بينما الهرتز للتردد."},
+  {group:"معلومات عامة",cat:"فن وثقافة",level:"صعب",pts:20,q:"ما أول أديب عربي يفوز بجائزة نوبل في الأدب؟",a:["طه حسين","نجيب محفوظ","توفيق الحكيم","محمود درويش"],correct:1,why:"فاز نجيب محفوظ بجائزة نوبل في الأدب عام 1988."},
 
-  // فن وثقافة
-  {cat:"فن وثقافة",level:"سهل",pts:10,q:"ما اللغة الرسمية في البرازيل؟",a:["الإسبانية","البرتغالية","الفرنسية","الإنجليزية"],correct:1,why:"البرتغالية هي اللغة الرسمية في البرازيل."},
-  {cat:"فن وثقافة",level:"متوسط",pts:15,q:"من الذي رسم لوحة الموناليزا؟",a:["بيكاسو","فان جوخ","ليوناردو دا فينشي","مايكل أنجلو"],correct:2,why:"ليوناردو دا فينشي هو رسام الموناليزا المعروضة في متحف اللوفر."},
-  {cat:"فن وثقافة",level:"متوسط",pts:15,q:"كم عدد ألوان قوس قزح الأساسية التقليدية؟",a:["5","6","7","8"],correct:2,why:"يتكون قوس قزح تقليديًا من 7 ألوان."},
-  {cat:"فن وثقافة",level:"سهل",pts:10,q:"ما الأداة التي تُستخدم لقياس شدة الصوت؟",a:["الديسيبل","الأوم","الفولت","الهرتز"],correct:0,why:"الديسيبل هو وحدة قياس شدة الصوت، بينما الهرتز للتردد."},
-  {cat:"فن وثقافة",level:"صعب",pts:20,q:"ما أول أديب عربي يفوز بجائزة نوبل في الأدب؟",a:["طه حسين","نجيب محفوظ","توفيق الحكيم","محمود درويش"],correct:1,why:"فاز نجيب محفوظ بجائزة نوبل في الأدب عام 1988."},
+  {group:"معلومات عامة",cat:"رياضة",level:"سهل",pts:10,q:"كم لاعبًا من الفريق الواحد يبدأ مباراة كرة القدم داخل الملعب؟",a:["9","10","11","12"],correct:2,why:"يبدأ كل فريق المباراة بـ11 لاعبًا، بمن فيهم حارس المرمى."},
+  {group:"معلومات عامة",cat:"رياضة",level:"سهل",pts:10,q:"كم دقيقة مدة شوطي مباراة كرة القدم الأصليين بدون وقت بدل ضائع؟",a:["80","90","100","120"],correct:1,why:"تتكون المباراة من شوطين مدة كل منهما 45 دقيقة بإجمالي 90 دقيقة."},
+  {group:"معلومات عامة",cat:"رياضة",level:"متوسط",pts:15,q:"كم مرة تُقام دورة الألعاب الأولمبية الصيفية عادةً؟",a:["كل سنتين","كل 3 سنوات","كل 4 سنوات","كل 5 سنوات"],correct:2,why:"تُقام الألعاب الأولمبية الصيفية كل أربع سنوات."},
+  {group:"معلومات عامة",cat:"رياضة",level:"متوسط",pts:15,q:"في أي رياضة يُستخدم مصطلح «سلام دانك» (Slam Dunk)؟",a:["التنس","كرة السلة","الكرة الطائرة","كرة اليد"],correct:1,why:"مصطلح سلام دانك يُستخدم في كرة السلة عند إدخال الكرة مباشرة بقوة في السلة."},
+  {group:"معلومات عامة",cat:"رياضة",level:"صعب",pts:20,q:"ما الدولة التي فازت بأول بطولة كأس عالم لكرة القدم عام 1930؟",a:["البرازيل","الأرجنتين","أوروغواي","إيطاليا"],correct:2,why:"أوروغواي استضافت وفازت بأول نسخة لكأس العالم عام 1930."},
 
-  // دين وثقافة إسلامية
-  {cat:"دين وثقافة إسلامية",level:"سهل",pts:10,q:"كم عدد أركان الإسلام؟",a:["4","5","6","7"],correct:1,why:"أركان الإسلام خمسة: الشهادتان، الصلاة، الزكاة، الصوم، والحج لمن استطاع."},
-  {cat:"دين وثقافة إسلامية",level:"سهل",pts:10,q:"ما أطول سورة في القرآن الكريم؟",a:["آل عمران","البقرة","النساء","المائدة"],correct:1,why:"سورة البقرة هي أطول سورة في القرآن الكريم (286 آية)."},
-  {cat:"دين وثقافة إسلامية",level:"متوسط",pts:15,q:"في أي عام هجري فُرض صيام شهر رمضان؟",a:["الأول","الثاني","الثالث","الرابع"],correct:1,why:"فُرض صيام شهر رمضان في السنة الثانية من الهجرة."},
-  {cat:"دين وثقافة إسلامية",level:"متوسط",pts:15,q:"ما السورة التي تسمى «قلب القرآن»؟",a:["الفاتحة","يس","الرحمن","الإخلاص"],correct:1,why:"سورة يس معروفة بتسميتها «قلب القرآن»."},
-  {cat:"دين وثقافة إسلامية",level:"صعب",pts:20,q:"كم عدد السور في القرآن الكريم؟",a:["112","114","116","120"],correct:1,why:"عدد سور القرآن الكريم 114 سورة."}
+  // === 3. الذكاء والمنطق ===
+  {group:"الذكاء والمنطق",cat:"ذكاء ومنطق",level:"متوسط",pts:15,q:"لو تجاوزت الشخص الموجود في المركز الثاني في سباق، هتبقى في المركز الكام؟",a:["الأول","الثاني","الثالث","الأخير"],correct:1,why:"أنت أخذت مكان الشخص الذي كان في المركز الثاني، فأصبحت أنت في المركز الثاني."},
+  {group:"الذكاء والمنطق",cat:"ذكاء ومنطق",level:"سهل",pts:10,q:"ما الشيء الذي يزداد كلما أخذت منه؟",a:["المال","الحفرة","الوقت","الكتاب"],correct:1,why:"كلما حفرت وأخذت من التراب، زاد حجم الحفرة."},
+  {group:"الذكاء والمنطق",cat:"ذكاء ومنطق",level:"صعب",pts:20,q:"عائلة مكونة من أب وأم و4 أبناء، ولكل ابن أخت واحدة فقط. كم عدد أفراد العائلة؟",a:["6","7","10","8"],correct:1,why:"الأخت واحدة فقط وهي أخت لجميع الأبناء الأربعة: أب + أم + 4 أبناء + بنت واحدة = 7."},
+  {group:"الذكاء والمنطق",cat:"ذكاء ومنطق",level:"متوسط",pts:15,q:"إذا كان لديك 3 تفاحات وأخذت منها تفاحتين، فكم تفاحة معك؟",a:["واحدة","اثنتان","ثلاث","صفر"],correct:1,why:"أنت «أخذت» تفاحتين، فالتفاحتان اللتان أخذتهما هما معك الآن."},
+  {group:"الذكاء والمنطق",cat:"ذكاء ومنطق",level:"صعب",pts:20,q:"أي عدد إذا ضربته في نفسه ثم أضفت إليه 5 يصبح الناتج 30؟",a:["4","5","6","7"],correct:1,why:"5 × 5 = 25، وعند إضافة 5 يصبح الناتج 30."},
+
+  // === 4. أفلام ومسلسلات ===
+  {group:"أفلام ومسلسلات",cat:"أفلام ومسلسلات",level:"سهل",pts:10,q:"من جسّد شخصية «هاري بوتر» في سلسلة الأفلام الشهيرة؟",a:["إيلايجا وود","دانيال رادكليف","توم هولاند","روبرت باتينسون"],correct:1,why:"الممثل البريطاني دانيال رادكليف أدى دور هاري بوتر في جميع أفلام السلسلة الثمانية."},
+  {group:"أفلام ومسلسلات",cat:"أفلام ومسلسلات",level:"سهل",pts:10,q:"ما اسم المدرسة السحرية التي يدرس فيها هاري بوتر؟",a:["هوجورتس","نارنيا","أزكابان","أوليمبوس"],correct:0,why:"مدرسة هوجورتس للسحر والشعوذة هي المسرح الرئيسي لأحداث السلسلة."},
+  {group:"أفلام ومسلسلات",cat:"أفلام ومسلسلات",level:"متوسط",pts:15,q:"ما اسم المسلسل الشهير الذي تدور أحداثه حول أستاذ كيمياء يُدعى «والتر وايت»؟",a:["Prison Break","Breaking Bad","Better Call Saul","Ozark"],correct:1,why:"Breaking Bad يروي تحوّل أستاذ الكيمياء والتر وايت إلى أحد أخطر تجار المخدرات."},
+  {group:"أفلام ومسلسلات",cat:"أفلام ومسلسلات",level:"متوسط",pts:15,q:"من أخرج فيلم الخيال العلمي الشهير «Inception»؟",a:["ستيفن سبيلبرج","كريستوفر نولان","جيمس كاميرون","كوينتن تارانتينو"],correct:1,why:"فيلم Inception (2010) من تأليف وإخراج كريستوفر نولان."},
+  {group:"أفلام ومسلسلات",cat:"أفلام ومسلسلات",level:"صعب",pts:20,q:"ما اسم مدينة المافيا أو المقر العائلي الخيالي لآل كورليوني في فيلم The Godfather؟",a:["شيكاغو","نيويورك","ميامي","بوسطن"],correct:1,why:"تدور الأحداث الرئيسية لعائلة كورليوني في مدينة نيويورك."}
 ];
 
-const cats = [
-  ["🧠","ذكاء ومنطق","ألغاز وتفكير"],
-  ["🔬","علوم وتكنولوجيا","اكتشاف ومعرفة"],
-  ["🌍","تاريخ وجغرافيا","العالم والحضارات"],
-  ["⚽","رياضة","معلومات ومنافسات"],
-  ["🎨","فن وثقافة","أدب وفنون"],
-  ["📚","دين وثقافة إسلامية","معرفة وثقافة"]
+const SECTIONS = [
+  {
+    title: "الديني",
+    subtitle: "قرآن وثقافة إسلامية",
+    items: [
+      {emoji:"📚", name:"الديني", filterType:"cat", filterVal:"الديني", desc:"5 أسئلة متنوعة"}
+    ]
+  },
+  {
+    title: "معلومات عامة",
+    subtitle: "معرفة شاملة مقسمة حسب المجال",
+    items: [
+      {emoji:"🌐", name:"معلومات عامة (شامل)", filterType:"group", filterVal:"معلومات عامة", desc:"20 سؤالاً شاملاً"},
+      {emoji:"🔬", name:"علوم وتكنولوجيا", filterType:"cat", filterVal:"علوم وتكنولوجيا", desc:"5 أسئلة"},
+      {emoji:"🌍", name:"تاريخ وجغرافيا", filterType:"cat", filterVal:"تاريخ وجغرافيا", desc:"5 أسئلة"},
+      {emoji:"🎨", name:"فن وثقافة", filterType:"cat", filterVal:"فن وثقافة", desc:"5 أسئلة"},
+      {emoji:"⚽", name:"رياضة", filterType:"cat", filterVal:"رياضة", desc:"5 أسئلة"}
+    ]
+  },
+  {
+    title: "الذكاء والمنطق",
+    subtitle: "ألغاز وتفكير سريع",
+    items: [
+      {emoji:"🧠", name:"ذكاء ومنطق", filterType:"cat", filterVal:"ذكاء ومنطق", desc:"5 أسئلة"}
+    ]
+  },
+  {
+    title: "أفلام ومسلسلات",
+    subtitle: "سينما ودراما عالمية",
+    items: [
+      {emoji:"🎬", name:"أفلام ومسلسلات", filterType:"cat", filterVal:"أفلام ومسلسلات", desc:"5 أسئلة"}
+    ]
+  }
 ];
 
 const LEVELS = [
@@ -287,17 +326,18 @@ const BADGES = [
   {id:"rounds5", ic:"🏅", name:"مثابر", desc:"أكمل 5 جولات", check:s=>s.rounds>=5}
 ];
 
-let tab="home", round=[], idx=0, selected=-1, submitted=false, score=0, roundXP=0, streak=0, maxStreak=0, finished=false, filter="كل المجالات";
+let tab="home", round=[], idx=0, selected=-1, submitted=false, score=0, roundXP=0, streak=0, maxStreak=0, finished=false;
+let activeFilter = {type:"all", val:"كل المجالات", label:"تحدي شامل"};
 
 const $=s=>document.querySelector(s);
-function get(k,d){try{return localStorage.getItem("nebras_"+k)??d}catch(e){return d}}
+function get(k,d){try{const v=localStorage.getItem("nebras_"+k);return v!==null?v:d}catch(e){return d}}
 function set(k,v){try{localStorage.setItem("nebras_"+k,String(v))}catch(e){}}
 
 function getStats(){
-  const points = Number(get("points", 0));
+  const points = Number(get("points", 0)) || 0;
   const bestNum = Number(String(get("best", "0 / 5")).split(" ")[0]) || 0;
-  const rounds = Number(get("rounds", 0));
-  const savedMaxStreak = Number(get("maxStreak", 0));
+  const rounds = Number(get("rounds", 0)) || 0;
+  const savedMaxStreak = Number(get("maxStreak", 0)) || 0;
   return {points, bestNum, bestStr: `${bestNum} / 5`, rounds, maxStreak: savedMaxStreak};
 }
 
@@ -328,9 +368,12 @@ function nav(){
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;nav()});
 
-function start(cat="كل المجالات"){
-  filter = cat;
-  let pool = cat==="كل المجالات" ? qs : qs.filter(x=>x.cat===cat);
+function start(type="all", val="كل المجالات", label="تحدي شامل"){
+  activeFilter = {type, val, label};
+  let pool = qs;
+  if(type==="cat") pool = qs.filter(x=>x.cat===val);
+  else if(type==="group") pool = qs.filter(x=>x.group===val);
+  if(pool.length === 0) pool = qs;
   round = [...pool].sort(()=>Math.random()-.5).slice(0,5);
   idx=0; score=0; roundXP=0; streak=0; maxStreak=0; selected=-1; submitted=false; finished=false;
   tab="challenge"; nav();
@@ -346,22 +389,31 @@ function render(){
       <section class="hero">
         <span class="eyebrow">تحدي اليوم · 5 أسئلة متنوعة</span>
         <h2>هل أنت أذكى مما تتوقع؟</h2>
-        <p>اكسب نقاط خبرة حسب صعوبة السؤال، حافظ على سلسلة الإجابات الصحيحة، وافتح شارات نَبْراس.</p>
+        <p>تحديات مرتّبة في أقسام واضحة: الديني، معلومات عامة، الذكاء والمنطق، وأفلام ومسلسلات.</p>
         <button class="primary" id="start">ابدأ تحدي شامل ←</button>
       </section>
-      <h2 class="section">اختر المجال</h2>
-      <div class="grid">
-        ${cats.map(c=>`<button class="category" data-cat="${c[1]}"><span class="emoji">${c[0]}</span><b>${c[1]}</b><span>${c[2]} · 5 أسئلة</span></button>`).join("")}
-      </div>
-      <div class="panel" style="margin-top:20px">
+      ${SECTIONS.map(sec=>`
+        <h2 class="section"><span>${sec.title}</span><small>${sec.subtitle}</small></h2>
+        <div class="grid">
+          ${sec.items.map(item=>`
+            <button class="category" data-type="${item.filterType}" data-val="${item.filterVal}" data-label="${item.name}">
+              <span class="emoji">${item.emoji}</span>
+              <b>${item.name}</b>
+              <span>${item.desc}</span>
+            </button>`).join("")}
+        </div>
+      `).join("")}
+      <div class="panel" style="margin-top:22px">
         <b>⚡ كيف تُحسب النقاط؟</b>
         <p class="muted" style="margin:6px 0 0">
-          سهل: <b>10 XP</b> · متوسط: <b>15 XP</b> · صعب: <b>20 XP</b><br>
-          + مكافأة <b>+5 XP</b> لكل إجابة متتالية صحيحة (Streak) + <b>+25 XP</b> للعلامة الكاملة 5/5.
+          سهل: <b class="stat-num">10 XP</b> · متوسط: <b class="stat-num">15 XP</b> · صعب: <b class="stat-num">20 XP</b><br>
+          + مكافأة <b class="stat-num">+5 XP</b> لكل إجابة متتالية صحيحة (Streak) + <b class="stat-num">+25 XP</b> للعلامة الكاملة <span class="stat-num">5 / 5</span>.
         </p>
       </div>`;
-    $("#start").onclick = () => start();
-    v.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>start(b.dataset.cat));
+    $("#start").onclick = () => start("all", "كل المجالات", "تحدي شامل");
+    v.querySelectorAll("[data-type]").forEach(b=>{
+      b.onclick = () => start(b.dataset.type, b.dataset.val, b.dataset.label);
+    });
   }
 
   if(tab==="challenge"){
@@ -371,20 +423,20 @@ function render(){
         <div class="empty">
           <div class="big">${score>=4?"🏆":score>=2?"👏":"💪"}</div>
           <h2>انتهى التحدي!</h2>
-          <p class="muted">${filter}</p>
+          <p class="muted">${activeFilter.label}</p>
           <div class="summary-grid">
             <div class="summary-box"><strong>${score} / 5</strong><small>الإجابات الصحيحة</small></div>
             <div class="summary-box"><strong>+${roundXP}</strong><small>نقاط XP مكتسبة</small></div>
             <div class="summary-box"><strong>${maxStreak} 🔥</strong><small>أطول سلسلة</small></div>
           </div>
-          ${perfectBonus?`<div class="panel" style="background:var(--gold-soft);border-color:#ebd08e"><b>👑 مكافأة العلامة الكاملة: +25 XP</b></div>`:""}
+          ${perfectBonus?`<div class="panel" style="background:var(--gold-soft);border-color:#ebd08e"><b>👑 مكافأة العلامة الكاملة: <span class="stat-num">+25 XP</span></b></div>`:""}
           <div style="display:flex;gap:10px;margin-top:16px">
-            <button class="primary" style="flex:1" id="again">العب نفس المجال</button>
+            <button class="primary" style="flex:1" id="again">العب نفس القسم</button>
             <button class="secondary" style="flex:1" id="all">تحدي شامل</button>
           </div>
         </div>`;
-      $("#again").onclick = () => start(filter);
-      $("#all").onclick = () => start("كل المجالات");
+      $("#again").onclick = () => start(activeFilter.type, activeFilter.val, activeFilter.label);
+      $("#all").onclick = () => start("all", "كل المجالات", "تحدي شامل");
       return;
     }
 
@@ -396,22 +448,22 @@ function render(){
           <p class="muted">ابدأ جولة من خمسة أسئلة واجمع نقاط XP.</p>
           <button class="primary" id="begin">ابدأ الجولة</button>
         </div>`;
-      $("#begin").onclick = () => start();
+      $("#begin").onclick = () => start("all", "كل المجالات", "تحدي شامل");
       return;
     }
 
     const q = round[idx];
     v.innerHTML = `
       <div class="row">
-        <b>السؤال ${idx+1} من 5</b>
+        <b>السؤال ${idx+1} من ${round.length}</b>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           ${streak>=2?`<span class="pill streak">🔥 ${streak}</span>`:""}
           <span class="pill gold">+${q.pts} XP</span>
           <span class="pill">${q.level}</span>
         </div>
       </div>
-      <div class="progress"><i style="width:${(idx+1)*20}%"></i></div>
-      <span class="muted">${q.cat}</span>
+      <div class="progress"><i style="width:${((idx+1)/round.length)*100}%"></i></div>
+      <span class="muted">${q.group} · ${q.cat}</span>
       <h2 class="question">${q.q}</h2>
       ${q.a.map((a,i)=>`
         <button class="option ${selected===i?"selected":""} ${submitted&&i===q.correct?"correct":submitted&&i===selected?"wrong":""}" data-i="${i}" ${submitted?"disabled":""}>
@@ -423,12 +475,13 @@ function render(){
              <b>${selected===q.correct?`إجابة صحيحة! أحسنت 🎉`:`إجابة غير صحيحة — اتعلمت معلومة جديدة!`}</b>
              <p class="muted" style="margin:4px 0 0">${q.why}</p>
            </div>
-           <button class="primary full" id="next">${idx===4?"عرض النتيجة":"السؤال التالي ←"}</button>`}
+           <button class="primary full" id="next">${idx===round.length-1?"عرض النتيجة":"السؤال التالي ←"}</button>`}
     `;
 
     v.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{selected=Number(b.dataset.i);render()});
     if(!submitted){
       $("#confirm").onclick = () => {
+        if(selected < 0) return;
         submitted = true;
         if(selected===q.correct){
           score++;
@@ -443,7 +496,7 @@ function render(){
       };
     } else {
       $("#next").onclick = () => {
-        if(idx===4){
+        if(idx===round.length-1){
           finished = true;
           if(score===5) roundXP += 25;
           set("points", s.points + roundXP);
@@ -468,7 +521,7 @@ function render(){
 
     v.innerHTML = `
       <h2 class="section">🏆 لوحة المتصدرين</h2>
-      <p class="muted">ترتيب تجريبي محلي — سيتم ربطه بترتيب حقيقي في التحديث السحابي.</p>
+      <p class="muted">ترتيب توضيحي محلي على جهازك — سيتم ربطه بترتيب سحابي حقيقي لاحقًا.</p>
       ${board.map(x=>`<div class="leader ${x.me?"me":""}"><strong>${x.ic} ${x.name}</strong><b>${x.pts} XP</b></div>`).join("")}
     `;
   }
@@ -483,22 +536,25 @@ function render(){
         <span class="pill gold">${lvl.name}</span>
       </div>
       <div class="panel">
-        <div class="row"><span>إجمالي النقاط (XP)</span><b>${s.points}</b></div>
+        <div class="row"><span>إجمالي النقاط (XP)</span><b class="stat-num">${s.points}</b></div>
         <hr style="border:0;border-top:1px solid var(--line);margin:10px 0">
-        <div class="row"><span>عدد الجولات المكتملة</span><b>${s.rounds}</b></div>
+        <div class="row"><span>عدد الجولات المكتملة</span><b class="stat-num">${s.rounds}</b></div>
         <hr style="border:0;border-top:1px solid var(--line);margin:10px 0">
-        <div class="row"><span>أفضل جولة</span><b>${s.bestStr}</b></div>
+        <div class="row"><span>أفضل جولة</span><b class="stat-num">${s.bestStr}</b></div>
         <hr style="border:0;border-top:1px solid var(--line);margin:10px 0">
-        <div class="row"><span>أطول سلسلة صحيحة</span><b>${s.maxStreak} 🔥</b></div>
+        <div class="row"><span>أطول سلسلة صحيحة</span><b class="stat-num">${s.maxStreak} 🔥</b></div>
       </div>
-      <h2 class="section">🏅 الشارات (${unlockedCount} / ${BADGES.length})</h2>
+      <h2 class="section"><span>🏅 الشارات</span><small class="stat-num">${unlockedCount} / ${BADGES.length}</small></h2>
       <div class="badges">
         ${BADGES.map(b=>{
           const ok = b.check(s);
           return `<div class="badge ${ok?"unlocked":""}"><span class="ic">${b.ic}</span><b>${b.name}</b><small>${b.desc}</small></div>`;
         }).join("")}
       </div>
-      <button class="secondary full" style="margin-top:20px" id="reset">إعادة ضبط بيانات التجربة</button>
+      <div class="note-box">
+        <b>الخصوصية وحفظ البيانات:</b> يحفظ نَبْراس نقاطك ومستواك محليًا على جهازك فقط دون إرسال أي بيانات شخصية إلى خوادم خارجية.
+      </div>
+      <button class="secondary full" style="margin-top:16px" id="reset">إعادة ضبط بيانات التجربة</button>
     `;
     $("#reset").onclick = () => {
       if(confirm("هل تريد مسح جميع النقاط والشارات؟")){
