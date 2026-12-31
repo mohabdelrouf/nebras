@@ -30,6 +30,16 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 16px; margin-top: 14px;
     }
+    .invite-bar {
+      margin-top: 12px; padding: 10px 12px; border-radius: 11px;
+      background: #f8fafc; border: 1px dashed #cbd5e1;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    }
+    .invite-link {
+      flex: 1; min-width: 240px; background: #fff; border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; font-size: 13px; color: var(--navy);
+      direction: ltr; text-align: left; user-select: all; overflow-x: auto; white-space: nowrap;
+    }
     .grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; }
     @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
     input, select, button {
@@ -40,7 +50,7 @@
     button.gold { background: var(--gold); color: #fff; border-color: var(--gold); }
     button.danger { background: var(--red); color: #fff; border-color: var(--red); }
     button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
+    .teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
     .team-box {
       border: 2px solid var(--border); border-radius: 12px; padding: 12px; background: #f8fafc;
     }
@@ -85,13 +95,24 @@
       <div class="row" style="justify-content:space-between;">
         <div class="row">
           <label class="small">رمز الغرفة:</label>
-          <input id="roomInput" style="width:120px" placeholder="NEBRAS-1" />
+          <input id="roomInput" style="width:130px" placeholder="NEBRAS-1" />
           <button class="active" onclick="joinRoom()">دخول / إنشاء غرفة</button>
-          <button onclick="copyInvite()">نسخ رابط الدعوة</button>
         </div>
         <div class="row">
           <label class="small">مجموعتك/اسمك:</label>
           <input id="myNameInput" style="width:160px" value="فريق تِبراس" onchange="setMyName(this.value)" />
+        </div>
+      </div>
+
+      <div class="invite-bar">
+        <div class="row" style="flex:1;min-width:260px;">
+          <span class="small" style="font-weight:700;">رابط الدعوة المباشر:</span>
+          <a id="inviteLinkText" class="invite-link" href="#" target="_blank" rel="noopener"></a>
+        </div>
+        <div class="row">
+          <button id="copyBtn" class="active" onclick="copyInvite()">نسخ الرابط</button>
+          <button onclick="shareInvite()">مشاركة</button>
+          <span id="copyStatus" class="small"></span>
         </div>
       </div>
 
@@ -169,21 +190,36 @@
         { name: "فريق تِبراس", score: 0 },
         { name: "فرسان التحدي", score: 0 }
       ],
-      answers: {}, // { playerName: optionIndex }
+      answers: {},
       messages: [
-        { sender: "النظام", text: "مرحبًا بكم في جلسة تِبراس. أدخل نفس رمز الغرفة من جهاز آخر للمنافسة." }
+        { sender: "النظام", text: "مرحبًا بكم في جلسة تِبراس. انسخ رابط الدعوة المباشر وأرسله للطرف الآخر." }
       ]
     };
 
     let bc = null;
     let sbSocket = null;
     let timerId = null;
+    const TAB_ID = Math.random().toString(36).slice(2, 9);
+
+    function getInviteUrl() {
+      const url = new URL(location.href);
+      url.searchParams.set("room", state.room);
+      return url.toString();
+    }
+
+    function updateInviteBar() {
+      const link = getInviteUrl();
+      const el = document.getElementById("inviteLinkText");
+      el.textContent = link;
+      el.href = link;
+    }
 
     function initRoomFromUrl() {
       const params = new URLSearchParams(location.search);
       const r = (params.get("room") || "NEBRAS-1").trim().toUpperCase();
       state.room = r;
       document.getElementById("roomInput").value = r;
+      updateInviteBar();
       setupBroadcast();
       startTimer();
       render();
@@ -197,8 +233,6 @@
         applyRemoteEvent(ev.data);
       };
     }
-
-    const TAB_ID = Math.random().toString(36).slice(2, 9);
 
     function broadcast(payload) {
       const msg = { ...payload, senderTab: TAB_ID, room: state.room };
@@ -264,16 +298,39 @@
       const url = new URL(location.href);
       url.searchParams.set("room", r);
       history.replaceState({}, "", url);
+      updateInviteBar();
       setupBroadcast();
       broadcast({ type: "state_sync", state });
       render();
     }
 
-    function copyInvite() {
-      const url = new URL(location.href);
-      url.searchParams.set("room", state.room);
-      navigator.clipboard?.writeText(url.toString());
-      alert("تم نسخ رابط الغرفة: " + url.toString());
+    async function copyInvite() {
+      const link = getInviteUrl();
+      const status = document.getElementById("copyStatus");
+      try {
+        await navigator.clipboard.writeText(link);
+        status.textContent = "تم النسخ ✓";
+      } catch (_) {
+        const tmp = document.createElement("textarea");
+        tmp.value = link;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+        status.textContent = "تم النسخ ✓";
+      }
+      setTimeout(() => { status.textContent = ""; }, 2500);
+    }
+
+    async function shareInvite() {
+      const link = getInviteUrl();
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "تِبراس | تحدي الغرفة", text: `انضم إلى غرفة ${state.room} في تِبراس:`, url: link });
+          return;
+        } catch (_) {}
+      }
+      copyInvite();
     }
 
     function setMyName(val) {
@@ -379,6 +436,7 @@
     }
 
     function render() {
+      updateInviteBar();
       const btnDouble = document.getElementById("btnDouble");
       btnDouble.textContent = "رهان مضاعف ×2: " + (state.doubleBet ? "مفعّل" : "متوقف");
       btnDouble.className = state.doubleBet ? "gold" : "primary";
