@@ -1,7 +1,7 @@
 {
   "name": "نَبْراس | NEBRAS",
   "short_name": "نَبْراس",
-  "description": "مسابقات، معلومات عامة، وغرف محادثات",
+  "description": "غرف تحدي المجموعات، ألعاب سباركل بارتي، مسابقات، ومحادثات",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#111d35",

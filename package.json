@@ -1,14 +1,8 @@
 {
   "name": "nebras-quiz",
-  "version": "0.5.0",
-  "description": "تطبيق نَبْراس للمسابقات والمعلومات العامة وغرف المحادثات",
+  "version": "0.7.0",
+  "description": "تطبيق نَبْراس للمسابقات وغرف تحدي المجموعات وسباركل بارتي",
   "private": true,
-  "scripts": {
-    "build": "echo Static site ready"
-  },
-  "dependencies": {
-    "@capacitor/android": "^6.0.0",
-    "@capacitor/cli": "^6.0.0",
-    "@capacitor/core": "^6.0.0"
-  }
+  "scripts": {"build": "echo Static site ready"},
+  "dependencies": {"@capacitor/android": "^6.0.0", "@capacitor/cli": "^6.0.0", "@capacitor/core": "^6.0.0"}
 }
