@@ -5,59 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>تِبراس | تحدي الجلسة والمجموعات</title>
   <style>
-    :root {
-      --bg: #f4f6fa;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --navy: #0f2544;
-      --gold: #d99b16;
-      --green: #16a34a;
-      --border: #e2e8f0;
-    }
+    :root { --bg: #f4f6fa; --card: #ffffff; --ink: #0f172a; --muted: #64748b; --navy: #0f2544; --gold: #d99b16; --green: #16a34a; --border: #e2e8f0; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-    }
-    header {
-      background: var(--navy);
-      color: #fff;
-      padding: 16px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background: var(--bg); color: var(--ink); }
+    header { background: var(--navy); color: #fff; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .logo {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: var(--gold); color: var(--navy);
-      display: grid; place-items: center; font-weight: 800; font-size: 22px;
-    }
-    .badge {
-      background: rgba(255,255,255,.14);
-      padding: 4px 10px; border-radius: 999px; font-size: 12px;
-    }
+    .logo { width: 42px; height: 42px; border-radius: 12px; background: var(--gold); color: var(--navy); display: grid; place-items: center; font-weight: 800; font-size: 22px; }
+    .badge { background: rgba(255,255,255,.14); padding: 4px 10px; border-radius: 999px; font-size: 12px; }
     .container { max-width: 1160px; margin: 24px auto; padding: 0 16px; display: grid; gap: 20px; }
     .grid-main { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
     @media (max-width: 900px) { .grid-main { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px; box-shadow: 0 4px 16px rgba(15,23,42,.04);
-    }
-    .hero {
-      background: linear-gradient(135deg, #0f2544, #1e3a66);
-      color: #fff; border-radius: 18px; padding: 24px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
-    }
-    .btn {
-      border: 0; border-radius: 10px; padding: 10px 16px;
-      font-weight: 700; cursor: pointer; font-size: 14px;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: 0 4px 16px rgba(15,23,42,.04); }
+    .hero { background: linear-gradient(135deg, #0f2544, #1e3a66); color: #fff; border-radius: 18px; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .btn { border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 14px; }
     .btn-gold { background: var(--gold); color: var(--navy); }
     .btn-green { background: var(--green); color: #fff; }
     .btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--border); }
@@ -65,7 +25,7 @@
     .tab { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-weight: 600; }
     .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
     .teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-    .team-box { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #f8fafc; }
+    .team-box { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #f8fafc; cursor: pointer; }
     .team-box.active { border-color: var(--gold); background: #fffbeb; }
     .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
     @media (max-width: 600px) { .options { grid-template-columns: 1fr; } }
@@ -73,10 +33,7 @@
     .msg { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 14px; }
     .msg strong { color: var(--navy); }
     .row { display: flex; gap: 8px; margin-top: 10px; }
-    input, select {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); font-size: 14px; background: #fff;
-    }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 14px; background: #fff; }
     .pill { display: inline-block; background: #eef2ff; color: var(--navy); padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
   </style>
 </head>
@@ -96,7 +53,7 @@
     <section class="hero">
       <div>
         <div style="font-size:22px;font-weight:800;">تحدّوا بعض كمجموعات في جلسات تنافسية</div>
-        <div style="opacity:.9;margin-top:4px;">الرياضة • الأفلام والمسلسلات • الثقافة • التحديات التفاعلية (بدون أي إشارة لسباركل أو حالة اتصال مزعجة)</div>
+        <div style="opacity:.9;margin-top:4px;">الرياضة • الأفلام والمسلسلات • الثقافة • التحديات التفاعلية</div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <button class="btn btn-gold" onclick="nextQuestion()">سؤال جديد</button>
@@ -148,16 +105,8 @@
   </div>
 
   <script>
-    let pack = null;
-    let currentCategory = "sports";
-    let currentQuestion = null;
-    let roundNumber = 1;
-    let wagerEnabled = false;
-    let activeTeamIndex = 0;
-    let teams = [
-      { name: "فريق تِبراس", score: 0 },
-      { name: "فرسان التحدي", score: 0 }
-    ];
+    let pack = null, currentCategory = "sports", currentQuestion = null, roundNumber = 1, wagerEnabled = false, activeTeamIndex = 0;
+    let teams = [{ name: "فريق تِبراس", score: 0 }, { name: "فرسان التحدي", score: 0 }];
 
     async function init() {
       try {
@@ -166,15 +115,11 @@
       } catch {
         pack = { categories: { sports: { title: "الرياضة", questions: [{ topic: "عام", prompt: "أضف ملف data/questions-pack.json", options: ["موافق"], answer: "موافق", points: 10 }] } } };
       }
-      renderTabs();
-      renderTeams();
-      nextQuestion();
+      renderTabs(); renderTeams(); nextQuestion();
       pushChat("النظام", "مرحبًا بكم في جلسة تِبراس. الشات متاح للتنسيق والمناوشات بين المجموعات.");
     }
-
     function renderTabs() {
-      const el = document.getElementById("categoryTabs");
-      el.innerHTML = "";
+      const el = document.getElementById("categoryTabs"); el.innerHTML = "";
       Object.entries(pack.categories).forEach(([key, cat]) => {
         const b = document.createElement("button");
         b.className = "tab" + (key === currentCategory ? " active" : "");
@@ -183,117 +128,69 @@
         el.appendChild(b);
       });
     }
-
     function renderTeams() {
-      const grid = document.getElementById("teamsGrid");
-      const sel = document.getElementById("chatTeamSelect");
-      grid.innerHTML = "";
-      sel.innerHTML = "";
+      const grid = document.getElementById("teamsGrid"), sel = document.getElementById("chatTeamSelect");
+      grid.innerHTML = ""; sel.innerHTML = "";
       teams.forEach((t, idx) => {
         const div = document.createElement("div");
         div.className = "team-box" + (idx === activeTeamIndex ? " active" : "");
         div.innerHTML = `<div style="font-weight:800;">${t.name}</div><div style="font-size:20px;color:var(--navy);margin-top:4px;">${t.score} نقطة</div>`;
         div.onclick = () => { activeTeamIndex = idx; renderTeams(); };
         grid.appendChild(div);
-
-        const opt = document.createElement("option");
-        opt.value = idx;
-        opt.textContent = t.name;
-        sel.appendChild(opt);
+        const opt = document.createElement("option"); opt.value = idx; opt.textContent = t.name; sel.appendChild(opt);
       });
       sel.value = activeTeamIndex;
     }
-
     function addTeam() {
-      const inp = document.getElementById("newTeamInput");
-      const name = inp.value.trim();
+      const inp = document.getElementById("newTeamInput"), name = inp.value.trim();
       if (!name) return;
-      teams.push({ name, score: 0 });
-      inp.value = "";
-      renderTeams();
+      teams.push({ name, score: 0 }); inp.value = ""; renderTeams();
       pushChat("النظام", `انضمت مجموعة "${name}" إلى التحدي.`);
     }
-
-    function toggleWager() {
-      wagerEnabled = !wagerEnabled;
-      document.getElementById("wagerState").textContent = wagerEnabled ? "مفعّل" : "متوقف";
-      updatePointsPill();
-    }
-
-    function effectivePoints() {
-      const base = currentQuestion?.points || 15;
-      return wagerEnabled ? base * 2 : base;
-    }
-
-    function updatePointsPill() {
-      document.getElementById("pointsPill").textContent = `${effectivePoints()} نقطة${wagerEnabled ? " (رهان ×2)" : ""}`;
-    }
-
+    function toggleWager() { wagerEnabled = !wagerEnabled; document.getElementById("wagerState").textContent = wagerEnabled ? "مفعّل" : "متوقف"; updatePointsPill(); }
+    function effectivePoints() { const base = currentQuestion?.points || 15; return wagerEnabled ? base * 2 : base; }
+    function updatePointsPill() { document.getElementById("pointsPill").textContent = `${effectivePoints()} نقطة${wagerEnabled ? " (رهان ×2)" : ""}`; }
     function nextQuestion() {
       const list = pack.categories[currentCategory].questions;
       currentQuestion = list[Math.floor(Math.random() * list.length)];
       document.getElementById("topicPill").textContent = currentQuestion.topic || "تحدي";
       document.getElementById("questionPrompt").textContent = currentQuestion.prompt;
-      document.getElementById("cluesBox").textContent = currentQuestion.clues
-        ? "تلميحات: " + currentQuestion.clues.join(" • ")
-        : (currentQuestion.items ? "العناصر: " + currentQuestion.items.join(" | ") : "");
+      document.getElementById("cluesBox").textContent = currentQuestion.clues ? "تلميحات: " + currentQuestion.clues.join(" • ") : (currentQuestion.items ? "العناصر: " + currentQuestion.items.join(" | ") : "");
       document.getElementById("feedback").textContent = "";
       document.getElementById("roundBadge").textContent = `الجولة ${roundNumber} • تحدي الجلسة`;
       updatePointsPill();
-
-      const grid = document.getElementById("optionsGrid");
-      grid.innerHTML = "";
+      const grid = document.getElementById("optionsGrid"); grid.innerHTML = "";
       const opts = currentQuestion.options || (currentQuestion.target ? [`التقريب الصحيح حول ${currentQuestion.target} (±${currentQuestion.tolerance || 2})`] : ["تم الترتيب"]);
       opts.forEach(opt => {
-        const b = document.createElement("button");
-        b.className = "btn btn-outline";
-        b.textContent = opt;
+        const b = document.createElement("button"); b.className = "btn btn-outline"; b.textContent = opt;
         b.onclick = () => {
           const correct = currentQuestion.answer ? opt === currentQuestion.answer : true;
-          document.getElementById("feedback").textContent = correct
-            ? `اختيار صحيح (${currentQuestion.answer || "تم"}) — اضغط احتساب النقاط للمجموعة النشطة.`
-            : `إجابة غير مطابقة — الإجابة الصحيحة: ${currentQuestion.answer}. يمكنك تجربة السرقة!`;
+          document.getElementById("feedback").textContent = correct ? `اختيار صحيح (${currentQuestion.answer || "تم"}) — اضغط احتساب النقاط.` : `إجابة غير مطابقة — الصحيحة: ${currentQuestion.answer}.`;
         };
         grid.appendChild(b);
       });
       roundNumber++;
     }
-
     function awardCurrentTeam() {
-      const pts = effectivePoints();
-      teams[activeTeamIndex].score += pts;
-      wagerEnabled = false;
-      document.getElementById("wagerState").textContent = "متوقف";
-      renderTeams();
+      const pts = effectivePoints(); teams[activeTeamIndex].score += pts; wagerEnabled = false;
+      document.getElementById("wagerState").textContent = "متوقف"; renderTeams();
       pushChat("النتائج", `مجموعة "${teams[activeTeamIndex].name}" كسبت ${pts} نقطة!`);
     }
-
     function stealPoints() {
-      const pts = Math.max(5, Math.floor(effectivePoints() / 2));
-      teams[activeTeamIndex].score += pts;
-      renderTeams();
+      const pts = Math.max(5, Math.floor(effectivePoints() / 2)); teams[activeTeamIndex].score += pts; renderTeams();
       pushChat("سرقة النقاط", `مجموعة "${teams[activeTeamIndex].name}" خطفت ${pts} نقطة!`);
     }
-
     function pushChat(sender, text) {
-      const box = document.getElementById("chatBox");
-      const div = document.createElement("div");
-      div.className = "msg";
-      div.innerHTML = `<strong>${sender}:</strong> ${text}`;
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
+      const box = document.getElementById("chatBox"), div = document.createElement("div");
+      div.className = "msg"; div.innerHTML = `<strong>${sender}:</strong> ${text}`;
+      box.appendChild(div); box.scrollTop = box.scrollHeight;
     }
-
     function sendChat() {
-      const inp = document.getElementById("chatInput");
-      const txt = inp.value.trim();
+      const inp = document.getElementById("chatInput"), txt = inp.value.trim();
       if (!txt) return;
       const idx = Number(document.getElementById("chatTeamSelect").value || 0);
-      const sender = teams[idx]?.name || "مجموعة";
-      pushChat(sender, txt);
-      inp.value = "";
+      pushChat(teams[idx]?.name || "مجموعة", txt); inp.value = "";
     }
-
     init();
   </script>
 </body>
