@@ -1,197 +1,449 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>تِبراس | تحدي الجلسة والمجموعات</title>
   <style>
-    :root { --bg: #f4f6fa; --card: #ffffff; --ink: #0f172a; --muted: #64748b; --navy: #0f2544; --gold: #d99b16; --green: #16a34a; --border: #e2e8f0; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background: var(--bg); color: var(--ink); }
-    header { background: var(--navy); color: #fff; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .logo { width: 42px; height: 42px; border-radius: 12px; background: var(--gold); color: var(--navy); display: grid; place-items: center; font-weight: 800; font-size: 22px; }
-    .badge { background: rgba(255,255,255,.14); padding: 4px 10px; border-radius: 999px; font-size: 12px; }
-    .container { max-width: 1160px; margin: 24px auto; padding: 0 16px; display: grid; gap: 20px; }
-    .grid-main { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
-    @media (max-width: 900px) { .grid-main { grid-template-columns: 1fr; } }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: 0 4px 16px rgba(15,23,42,.04); }
-    .hero { background: linear-gradient(135deg, #0f2544, #1e3a66); color: #fff; border-radius: 18px; padding: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-    .btn { border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 14px; }
-    .btn-gold { background: var(--gold); color: var(--navy); }
-    .btn-green { background: var(--green); color: #fff; }
-    .btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--border); }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .tab { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-weight: 600; }
-    .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-    .team-box { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #f8fafc; cursor: pointer; }
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --navy: #0f2544;
+      --gold: #d99b16;
+      --green: #16a34a;
+      --red: #dc2626;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--ink); }
+    .wrap { max-width: 1120px; margin: 20px auto; padding: 0 14px 40px; }
+    .hero {
+      background: var(--navy); color: #fff; border-radius: 14px; padding: 18px 20px;
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    }
+    .hero h1 { margin: 0; font-size: 20px; }
+    .hero p { margin: 4px 0 0; color: #cbd5e1; font-size: 13px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-top: 14px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    input, select, button {
+      border-radius: 9px; border: 1px solid var(--border); padding: 9px 12px; font-size: 14px;
+    }
+    button { cursor: pointer; font-weight: 600; background: #fff; color: var(--ink); }
+    button.primary { background: var(--green); color: #fff; border-color: var(--green); }
+    button.gold { background: var(--gold); color: #fff; border-color: var(--gold); }
+    button.danger { background: var(--red); color: #fff; border-color: var(--red); }
+    button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
+    .team-box {
+      border: 2px solid var(--border); border-radius: 12px; padding: 12px; background: #f8fafc;
+    }
     .team-box.active { border-color: var(--gold); background: #fffbeb; }
-    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    @media (max-width: 600px) { .options { grid-template-columns: 1fr; } }
-    .chat-box { height: 280px; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #f8fafc; display: flex; flex-direction: column; gap: 8px; }
-    .msg { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 14px; }
-    .msg strong { color: var(--navy); }
-    .row { display: flex; gap: 8px; margin-top: 10px; }
-    input, select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 14px; background: #fff; }
-    .pill { display: inline-block; background: #eef2ff; color: var(--navy); padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+    @media (max-width: 600px) { .opts { grid-template-columns: 1fr; } }
+    .opt { text-align: right; padding: 12px 14px; }
+    .opt.selected { border-color: var(--navy); background: #eff6ff; }
+    .opt.correct { border-color: var(--green); background: #dcfce7; }
+    .opt.wrong { border-color: var(--red); background: #fee2e2; }
+    .chat-box {
+      height: 240px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; background: #f8fafc; display: flex; flex-direction: column; gap: 8px;
+    }
+    .msg { background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; font-size: 13px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; background: #e2e8f0; color: var(--ink); font-weight: 600;
+    }
+    .pill.live { background: #dcfce7; color: #166534; }
+    .small { font-size: 12px; color: var(--muted); }
+    .compare-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 8px; text-align: right; }
+    details summary { cursor: pointer; font-weight: 700; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="logo">ن</div>
+  <div class="wrap">
+    <div class="hero">
       <div>
-        <div style="font-size:20px;font-weight:800;">تِبراس | NEBRAS</div>
-        <div style="font-size:12px;opacity:.85;">غرف تحدي المجموعات • شات الجلسة • رهانات وسرقة نقاط</div>
+        <h1>تِبراس | غرف التحدي والمجموعات</h1>
+        <p>إجابة مستقلة لكل لاعب/مجموعة • رهان ×2 • سرقة النقاط • شات مباشر</p>
+      </div>
+      <div class="row">
+        <span id="syncBadge" class="pill">وضع محلي / بث محلي</span>
+        <button id="btnDouble" class="primary" onclick="toggleDouble()">رهان مضاعف ×2: متوقف</button>
+        <button class="gold" onclick="nextQuestion()">سؤال جديد</button>
       </div>
     </div>
-    <div class="badge" id="roundBadge">الجولة 1 • تحدي الجلسة</div>
-  </header>
 
-  <div class="container">
-    <section class="hero">
-      <div>
-        <div style="font-size:22px;font-weight:800;">تحدّوا بعض كمجموعات في جلسات تنافسية</div>
-        <div style="opacity:.9;margin-top:4px;">الرياضة • الأفلام والمسلسلات • الثقافة • التحديات التفاعلية</div>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn btn-gold" onclick="nextQuestion()">سؤال جديد</button>
-        <button class="btn btn-green" onclick="toggleWager()">رهان مضاعف ×2: <span id="wagerState">متوقف</span></button>
-      </div>
-    </section>
-
-    <section class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-        <strong>المجموعات المشاركة في الجلسة</strong>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input id="newTeamInput" placeholder="اسم مجموعة جديدة..." style="width:200px;" />
-          <button class="btn btn-outline" onclick="addTeam()">إضافة مجموعة</button>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <div class="row">
+          <label class="small">رمز الغرفة:</label>
+          <input id="roomInput" style="width:120px" placeholder="NEBRAS-1" />
+          <button class="active" onclick="joinRoom()">دخول / إنشاء غرفة</button>
+          <button onclick="copyInvite()">نسخ رابط الدعوة</button>
+        </div>
+        <div class="row">
+          <label class="small">مجموعتك/اسمك:</label>
+          <input id="myNameInput" style="width:160px" value="فريق تِبراس" onchange="setMyName(this.value)" />
         </div>
       </div>
-      <div class="teams" id="teamsGrid"></div>
-    </section>
 
-    <div class="grid-main">
-      <section class="card">
-        <div class="tabs" id="categoryTabs"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="pill" id="topicPill">الموضوع</span>
-          <span class="pill" id="pointsPill">15 نقطة</span>
+      <details style="margin-top:12px;">
+        <summary class="small">إعدادات المزامنة عبر الإنترنت (Supabase Realtime - اختياري)</summary>
+        <div class="row" style="margin-top:8px;">
+          <input id="sbUrl" style="flex:1;min-width:220px" placeholder="https://xxxx.supabase.co" />
+          <input id="sbKey" style="flex:1;min-width:220px" placeholder="Supabase anon public key" />
+          <button class="active" onclick="connectSupabase()">ربط Supabase</button>
         </div>
-        <h2 id="questionPrompt" style="margin:14px 0 6px;font-size:20px;">جاري تحميل بنك الأسئلة...</h2>
-        <div id="cluesBox" style="color:var(--muted);font-size:14px;margin-bottom:10px;"></div>
-        <div class="options" id="optionsGrid"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
-          <button class="btn btn-green" onclick="awardCurrentTeam()">احتساب النقاط للمجموعة النشطة</button>
-          <button class="btn btn-outline" onclick="stealPoints()">سرقة نصف النقاط لمجموعة منافسة</button>
-        </div>
-        <div id="feedback" style="margin-top:12px;font-weight:700;color:var(--navy);"></div>
-      </section>
+      </details>
 
-      <aside class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <strong>شات الجلسة (متاح للجميع)</strong>
-          <span class="pill">مباشر</span>
+      <div class="teams" id="teamsContainer"></div>
+      <div class="row" style="margin-top:10px;">
+        <input id="newTeamName" placeholder="اسم مجموعة جديدة..." />
+        <button onclick="addTeam()">إضافة مجموعة</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <div class="row" id="catsContainer"></div>
+          <span class="pill" id="timerPill">الوقت: 25ث</span>
+        </div>
+
+        <div class="row" style="margin-top:12px;justify-content:space-between;">
+          <span class="pill" id="qMeta">15 نقطة</span>
+          <span class="small" id="roundStatus">اختر إجابتك للمقارنة مع باقي الغرفة</span>
+        </div>
+
+        <h2 id="qText" style="margin:12px 0 6px;font-size:19px;">...</h2>
+        <div class="opts" id="optsContainer"></div>
+
+        <div class="row">
+          <button class="primary" onclick="revealAndScore()">كشف الإجابة واحتساب النقاط</button>
+          <button class="danger" onclick="stealHalf()">سرقة نصف النقاط لمجموعة منافسة</button>
+        </div>
+
+        <div id="compareBox" style="margin-top:14px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+          <strong>شات الجلسة</strong>
+          <span class="pill live">مباشر</span>
         </div>
         <div class="chat-box" id="chatBox"></div>
-        <div class="row">
-          <select id="chatTeamSelect" style="width:130px;"></select>
-          <input id="chatInput" placeholder="اكتب رسالة أو مناوشة..." onkeydown="if(event.key==='Enter')sendChat()" />
-          <button class="btn btn-gold" onclick="sendChat()">إرسال</button>
+        <div class="row" style="margin-top:10px;">
+          <input id="chatInput" style="flex:1" placeholder="اكتب رسالة أو مناوشة..." onkeydown="if(event.key==='Enter')sendChat()" />
+          <button class="gold" onclick="sendChat()">إرسال</button>
         </div>
-      </aside>
+      </div>
     </div>
   </div>
 
   <script>
-    let pack = null, currentCategory = "sports", currentQuestion = null, roundNumber = 1, wagerEnabled = false, activeTeamIndex = 0;
-    let teams = [{ name: "فريق تِبراس", score: 0 }, { name: "فرسان التحدي", score: 0 }];
+    const QUESTIONS = [
+      { cat: "الرياضة", tag: "البطولات الكبرى", pts: 15, q: "في أي مدينة أُقيمت أول دورة ألعاب أولمبية حديثة عام 1896؟", opts: ["باريس", "لندن", "أثينا", "روما"], ans: 2 },
+      { cat: "الرياضة", tag: "كرة القدم", pts: 20, q: "أي منتخب توّج بكأس العالم 2022 في قطر؟", opts: ["فرنسا", "الأرجنتين", "البرازيل", "كرواتيا"], ans: 1 },
+      { cat: "الأفلام والمسلسلات", tag: "سينما", pts: 15, q: "ما اسم المخرج الذي قدّم فيلم Inception؟", opts: ["كريستوفر نولان", "دينيس فيلنوف", "ريدلي سكوت", "مارتن سكورسيزي"], ans: 0 },
+      { cat: "الثقافة", tag: "أدب ومعرفة", pts: 15, q: "من مؤلف رواية «موسم الهجرة إلى الشمال»؟", opts: ["نجيب محفوظ", "الطيب صالح", "يوسف إدريس", "إحسان عبد القدوس"], ans: 1 },
+      { cat: "التحديات", tag: "سرعة بديهة", pts: 25, q: "ما الرقم الذي إذا ضربته في نفسه ثم أضفت 1 يساوي 26؟", opts: ["4", "5", "6", "7"], ans: 1 }
+    ];
 
-    async function init() {
-      try {
-        const res = await fetch("./data/questions-pack.json");
-        pack = await res.json();
-      } catch {
-        pack = { categories: { sports: { title: "الرياضة", questions: [{ topic: "عام", prompt: "أضف ملف data/questions-pack.json", options: ["موافق"], answer: "موافق", points: 10 }] } } };
+    const state = {
+      room: "NEBRAS-1",
+      myName: "فريق تِبراس",
+      activeCat: "الرياضة",
+      qIndex: 0,
+      doubleBet: false,
+      revealed: false,
+      timeLeft: 25,
+      teams: [
+        { name: "فريق تِبراس", score: 0 },
+        { name: "فرسان التحدي", score: 0 }
+      ],
+      answers: {}, // { playerName: optionIndex }
+      messages: [
+        { sender: "النظام", text: "مرحبًا بكم في جلسة تِبراس. أدخل نفس رمز الغرفة من جهاز آخر للمنافسة." }
+      ]
+    };
+
+    let bc = null;
+    let sbSocket = null;
+    let timerId = null;
+
+    function initRoomFromUrl() {
+      const params = new URLSearchParams(location.search);
+      const r = (params.get("room") || "NEBRAS-1").trim().toUpperCase();
+      state.room = r;
+      document.getElementById("roomInput").value = r;
+      setupBroadcast();
+      startTimer();
+      render();
+    }
+
+    function setupBroadcast() {
+      if (bc) bc.close();
+      bc = new BroadcastChannel("nebras_room_" + state.room);
+      bc.onmessage = (ev) => {
+        if (!ev.data || ev.data.senderTab === TAB_ID) return;
+        applyRemoteEvent(ev.data);
+      };
+    }
+
+    const TAB_ID = Math.random().toString(36).slice(2, 9);
+
+    function broadcast(payload) {
+      const msg = { ...payload, senderTab: TAB_ID, room: state.room };
+      if (bc) bc.postMessage(msg);
+      if (sbSocket && sbSocket.readyState === WebSocket.OPEN) {
+        sbSocket.send(JSON.stringify({
+          topic: "realtime:room-" + state.room,
+          event: "broadcast",
+          payload: { event: "game_event", payload: msg }
+        }));
       }
-      renderTabs(); renderTeams(); nextQuestion();
-      pushChat("النظام", "مرحبًا بكم في جلسة تِبراس. الشات متاح للتنسيق والمناوشات بين المجموعات.");
     }
-    function renderTabs() {
-      const el = document.getElementById("categoryTabs"); el.innerHTML = "";
-      Object.entries(pack.categories).forEach(([key, cat]) => {
-        const b = document.createElement("button");
-        b.className = "tab" + (key === currentCategory ? " active" : "");
-        b.textContent = `${cat.title} (${cat.questions.length})`;
-        b.onclick = () => { currentCategory = key; renderTabs(); nextQuestion(); };
-        el.appendChild(b);
-      });
+
+    function connectSupabase() {
+      const url = document.getElementById("sbUrl").value.trim().replace(/\/+$/, "");
+      const key = document.getElementById("sbKey").value.trim();
+      if (!url || !key) return alert("أدخل رابط Supabase ومفتاح anon key أولًا.");
+      const wsUrl = url.replace(/^https?:\/\//, "wss://") + "/realtime/v1/websocket?apikey=" + encodeURIComponent(key) + "&vsn=1.0.0";
+      if (sbSocket) sbSocket.close();
+      sbSocket = new WebSocket(wsUrl);
+      sbSocket.onopen = () => {
+        sbSocket.send(JSON.stringify({
+          topic: "realtime:room-" + state.room,
+          event: "phx_join",
+          payload: { config: { broadcast: { self: false } } },
+          ref: "1"
+        }));
+        const badge = document.getElementById("syncBadge");
+        badge.textContent = "متصل لحظيًا (Supabase)";
+        badge.classList.add("live");
+      };
+      sbSocket.onmessage = (e) => {
+        try {
+          const data = JSON.parse(e.data);
+          const ev = data?.payload?.payload;
+          if (ev && ev.senderTab !== TAB_ID) applyRemoteEvent(ev);
+        } catch (_) {}
+      };
     }
-    function renderTeams() {
-      const grid = document.getElementById("teamsGrid"), sel = document.getElementById("chatTeamSelect");
-      grid.innerHTML = ""; sel.innerHTML = "";
-      teams.forEach((t, idx) => {
-        const div = document.createElement("div");
-        div.className = "team-box" + (idx === activeTeamIndex ? " active" : "");
-        div.innerHTML = `<div style="font-weight:800;">${t.name}</div><div style="font-size:20px;color:var(--navy);margin-top:4px;">${t.score} نقطة</div>`;
-        div.onclick = () => { activeTeamIndex = idx; renderTeams(); };
-        grid.appendChild(div);
-        const opt = document.createElement("option"); opt.value = idx; opt.textContent = t.name; sel.appendChild(opt);
-      });
-      sel.value = activeTeamIndex;
+
+    function applyRemoteEvent(ev) {
+      if (ev.type === "state_sync") {
+        Object.assign(state, ev.state);
+      } else if (ev.type === "answer") {
+        state.answers[ev.player] = ev.choice;
+      } else if (ev.type === "chat") {
+        state.messages.push(ev.msg);
+      } else if (ev.type === "next_q") {
+        state.qIndex = ev.qIndex;
+        state.answers = {};
+        state.revealed = false;
+        state.timeLeft = 25;
+      } else if (ev.type === "reveal") {
+        state.teams = ev.teams;
+        state.revealed = true;
+      }
+      render();
     }
+
+    function joinRoom() {
+      const r = (document.getElementById("roomInput").value || "NEBRAS-1").trim().toUpperCase();
+      state.room = r;
+      const url = new URL(location.href);
+      url.searchParams.set("room", r);
+      history.replaceState({}, "", url);
+      setupBroadcast();
+      broadcast({ type: "state_sync", state });
+      render();
+    }
+
+    function copyInvite() {
+      const url = new URL(location.href);
+      url.searchParams.set("room", state.room);
+      navigator.clipboard?.writeText(url.toString());
+      alert("تم نسخ رابط الغرفة: " + url.toString());
+    }
+
+    function setMyName(val) {
+      state.myName = (val || "مجموعة").trim();
+      if (!state.teams.some(t => t.name === state.myName)) {
+        state.teams.push({ name: state.myName, score: 0 });
+      }
+      render();
+    }
+
     function addTeam() {
-      const inp = document.getElementById("newTeamInput"), name = inp.value.trim();
+      const inp = document.getElementById("newTeamName");
+      const name = inp.value.trim();
       if (!name) return;
-      teams.push({ name, score: 0 }); inp.value = ""; renderTeams();
-      pushChat("النظام", `انضمت مجموعة "${name}" إلى التحدي.`);
+      if (!state.teams.some(t => t.name === name)) {
+        state.teams.push({ name, score: 0 });
+        inp.value = "";
+        broadcast({ type: "state_sync", state });
+        render();
+      }
     }
-    function toggleWager() { wagerEnabled = !wagerEnabled; document.getElementById("wagerState").textContent = wagerEnabled ? "مفعّل" : "متوقف"; updatePointsPill(); }
-    function effectivePoints() { const base = currentQuestion?.points || 15; return wagerEnabled ? base * 2 : base; }
-    function updatePointsPill() { document.getElementById("pointsPill").textContent = `${effectivePoints()} نقطة${wagerEnabled ? " (رهان ×2)" : ""}`; }
+
+    function toggleDouble() {
+      state.doubleBet = !state.doubleBet;
+      broadcast({ type: "state_sync", state });
+      render();
+    }
+
+    function filteredQuestions() {
+      const list = QUESTIONS.filter(x => x.cat === state.activeCat);
+      return list.length ? list : QUESTIONS;
+    }
+
+    function currentQuestion() {
+      const list = filteredQuestions();
+      return list[state.qIndex % list.length];
+    }
+
+    function selectAnswer(idx) {
+      if (state.revealed) return;
+      state.answers[state.myName] = idx;
+      broadcast({ type: "answer", player: state.myName, choice: idx });
+      render();
+    }
+
     function nextQuestion() {
-      const list = pack.categories[currentCategory].questions;
-      currentQuestion = list[Math.floor(Math.random() * list.length)];
-      document.getElementById("topicPill").textContent = currentQuestion.topic || "تحدي";
-      document.getElementById("questionPrompt").textContent = currentQuestion.prompt;
-      document.getElementById("cluesBox").textContent = currentQuestion.clues ? "تلميحات: " + currentQuestion.clues.join(" • ") : (currentQuestion.items ? "العناصر: " + currentQuestion.items.join(" | ") : "");
-      document.getElementById("feedback").textContent = "";
-      document.getElementById("roundBadge").textContent = `الجولة ${roundNumber} • تحدي الجلسة`;
-      updatePointsPill();
-      const grid = document.getElementById("optionsGrid"); grid.innerHTML = "";
-      const opts = currentQuestion.options || (currentQuestion.target ? [`التقريب الصحيح حول ${currentQuestion.target} (±${currentQuestion.tolerance || 2})`] : ["تم الترتيب"]);
-      opts.forEach(opt => {
-        const b = document.createElement("button"); b.className = "btn btn-outline"; b.textContent = opt;
-        b.onclick = () => {
-          const correct = currentQuestion.answer ? opt === currentQuestion.answer : true;
-          document.getElementById("feedback").textContent = correct ? `اختيار صحيح (${currentQuestion.answer || "تم"}) — اضغط احتساب النقاط.` : `إجابة غير مطابقة — الصحيحة: ${currentQuestion.answer}.`;
-        };
-        grid.appendChild(b);
-      });
-      roundNumber++;
+      const list = filteredQuestions();
+      state.qIndex = (state.qIndex + 1) % list.length;
+      state.answers = {};
+      state.revealed = false;
+      state.timeLeft = 25;
+      broadcast({ type: "next_q", qIndex: state.qIndex });
+      render();
     }
-    function awardCurrentTeam() {
-      const pts = effectivePoints(); teams[activeTeamIndex].score += pts; wagerEnabled = false;
-      document.getElementById("wagerState").textContent = "متوقف"; renderTeams();
-      pushChat("النتائج", `مجموعة "${teams[activeTeamIndex].name}" كسبت ${pts} نقطة!`);
+
+    function revealAndScore() {
+      if (state.revealed) return;
+      const q = currentQuestion();
+      const mult = state.doubleBet ? 2 : 1;
+      for (const [player, choice] of Object.entries(state.answers)) {
+        if (choice === q.ans) {
+          const team = state.teams.find(t => t.name === player);
+          if (team) team.score += q.pts * mult;
+        }
+      }
+      state.revealed = true;
+      broadcast({ type: "reveal", teams: state.teams });
+      render();
     }
-    function stealPoints() {
-      const pts = Math.max(5, Math.floor(effectivePoints() / 2)); teams[activeTeamIndex].score += pts; renderTeams();
-      pushChat("سرقة النقاط", `مجموعة "${teams[activeTeamIndex].name}" خطفت ${pts} نقطة!`);
+
+    function stealHalf() {
+      if (state.teams.length < 2) return;
+      const thief = state.teams.find(t => t.name === state.myName) || state.teams[0];
+      const victim = state.teams.find(t => t.name !== thief.name && t.score > 0);
+      if (!victim) return alert("لا توجد مجموعة منافسة لديها نقاط للسرقة.");
+      const stolen = Math.floor(victim.score / 2);
+      victim.score -= stolen;
+      thief.score += stolen;
+      state.messages.push({ sender: "النظام", text: `سرق ${thief.name} ${stolen} نقطة من ${victim.name}!` });
+      broadcast({ type: "state_sync", state });
+      render();
     }
-    function pushChat(sender, text) {
-      const box = document.getElementById("chatBox"), div = document.createElement("div");
-      div.className = "msg"; div.innerHTML = `<strong>${sender}:</strong> ${text}`;
-      box.appendChild(div); box.scrollTop = box.scrollHeight;
-    }
+
     function sendChat() {
-      const inp = document.getElementById("chatInput"), txt = inp.value.trim();
-      if (!txt) return;
-      const idx = Number(document.getElementById("chatTeamSelect").value || 0);
-      pushChat(teams[idx]?.name || "مجموعة", txt); inp.value = "";
+      const inp = document.getElementById("chatInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      const msg = { sender: state.myName, text };
+      state.messages.push(msg);
+      inp.value = "";
+      broadcast({ type: "chat", msg });
+      render();
     }
-    init();
+
+    function startTimer() {
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        if (!state.revealed && state.timeLeft > 0) {
+          state.timeLeft -= 1;
+          document.getElementById("timerPill").textContent = "الوقت: " + state.timeLeft + "ث";
+        }
+      }, 1000);
+    }
+
+    function render() {
+      const btnDouble = document.getElementById("btnDouble");
+      btnDouble.textContent = "رهان مضاعف ×2: " + (state.doubleBet ? "مفعّل" : "متوقف");
+      btnDouble.className = state.doubleBet ? "gold" : "primary";
+
+      const cats = ["الرياضة", "الأفلام والمسلسلات", "الثقافة", "التحديات"];
+      const catsEl = document.getElementById("catsContainer");
+      catsEl.innerHTML = "";
+      cats.forEach(c => {
+        const b = document.createElement("button");
+        const count = QUESTIONS.filter(q => q.cat === c).length;
+        b.textContent = `${c} (${count})`;
+        b.className = state.activeCat === c ? "active" : "";
+        b.onclick = () => { state.activeCat = c; state.qIndex = 0; state.answers = {}; state.revealed = false; render(); };
+        catsEl.appendChild(b);
+      });
+
+      const teamsEl = document.getElementById("teamsContainer");
+      teamsEl.innerHTML = "";
+      state.teams.forEach(t => {
+        const div = document.createElement("div");
+        div.className = "team-box" + (t.name === state.myName ? " active" : "");
+        const ans = state.answers[t.name];
+        div.innerHTML = `<strong>${t.name}</strong><div style="font-size:20px;margin-top:4px;">${t.score} نقطة</div><div class="small">${ans !== undefined ? "أجاب على السؤال" : "في انتظار الإجابة"}</div>`;
+        teamsEl.appendChild(div);
+      });
+
+      const q = currentQuestion();
+      const mult = state.doubleBet ? 2 : 1;
+      document.getElementById("qMeta").textContent = `${q.pts * mult} نقطة • ${q.tag}`;
+      document.getElementById("qText").textContent = q.q;
+      document.getElementById("roundStatus").textContent = `عدد المجيبين: ${Object.keys(state.answers).length}`;
+
+      const optsEl = document.getElementById("optsContainer");
+      optsEl.innerHTML = "";
+      const myChoice = state.answers[state.myName];
+      q.opts.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.className = "opt";
+        if (myChoice === i) b.classList.add("selected");
+        if (state.revealed) {
+          if (i === q.ans) b.classList.add("correct");
+          else if (myChoice === i) b.classList.add("wrong");
+        }
+        b.textContent = opt;
+        b.onclick = () => selectAnswer(i);
+        optsEl.appendChild(b);
+      });
+
+      const cmp = document.getElementById("compareBox");
+      if (state.revealed) {
+        const rows = Object.entries(state.answers).map(([player, choice]) => {
+          const ok = choice === q.ans;
+          return `<tr><td>${player}</td><td>${q.opts[choice] ?? "-"}</td><td>${ok ? "صحيح ✅" : "خطأ ❌"}</td></tr>`;
+        }).join("");
+        cmp.innerHTML = `<table class="compare-table"><thead><tr><th>المجموعة/اللاعب</th><th>الإجابة</th><th>النتيجة</th></tr></thead><tbody>${rows || "<tr><td colspan='3'>لا توجد إجابات مسجلة</td></tr>"}</tbody></table>`;
+      } else {
+        cmp.innerHTML = "";
+      }
+
+      const chatEl = document.getElementById("chatBox");
+      chatEl.innerHTML = state.messages.map(m => `<div class="msg"><strong>${m.sender}:</strong> ${m.text}</div>`).join("");
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+
+    initRoomFromUrl();
   </script>
 </body>
 </html>
