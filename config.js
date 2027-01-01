@@ -1,4 +1,6 @@
-// الصق بيانات Supabase بين علامتي التنصيص (المفتاح العام فقط)
-const SUPABASE_URL = "https://faelbdnfqxlacowlatix.supabase.co";
-const SUPABASE_KEY = "sb_publishable_PvlZhYx39xc-5QrF-6fmIw_n0E-5kXE";
-const REPORT_EMAIL = "";
+window.NEBRAS_CONFIG = {
+  supabaseUrl: "https://YOUR-PROJECT.supabase.co",
+  supabaseAnonKey: "YOUR-ANON-KEY",
+  defaultCode: "NEBRAS-0BVH",
+  questionsGlobalName: "NEBRAS_QUESTIONS"
+};
